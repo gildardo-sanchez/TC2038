@@ -863,7 +863,10 @@
     const items = [[12, 4], [2, 2], [1, 1], [1, 2], [4, 10], [3, 6], [6, 12], [5, 7], [2, 3], [9, 13], [7, 9], [3, 5]]; // [weight, value]
     const Wmax = 15, n = items.length, P = 16;
     let pc = 0.6, pm = 0.02, pop = [], gen = 0, hist = [], timer = null;
-    const fit = (c) => { let w = 0, v = 0; c.forEach((b, i) => { if (b) { w += items[i][0]; v += items[i][1]; } }); return w > Wmax ? 0 : v; };
+    let fmode = "death", dens = 0.25;
+    const wv = (c) => { let w = 0, v = 0; c.forEach((b, i) => { if (b) { w += items[i][0]; v += items[i][1]; } }); return [w, v]; };
+    const fit = (c) => { const [w, v] = wv(c); return w <= Wmax ? v : fmode === "death" ? 0 : v - 3 * (w - Wmax); };
+    const feas = (c) => { const [w, v] = wv(c); return w <= Wmax ? v : 0; };
     const opt = (() => { let b = 0; for (let m = 0; m < 1 << n; m++) { let w = 0, v = 0; for (let i = 0; i < n; i++) if (m >> i & 1) { w += items[i][0]; v += items[i][1]; } if (w <= Wmax) b = Math.max(b, v); } return b; })();
     const popEl = h("div", { style: "display:grid;grid-template-columns:repeat(2,1fr);gap:4px 1.5em" });
     const cv = h("canvas", { width: 420, height: 300 });
@@ -873,8 +876,11 @@
     const sync = () => { pc = +cS.value; pm = +mS.value; cl.textContent = `crossover rate ${pc.toFixed(2)}`; ml.textContent = `mutation rate ${pm.toFixed(2)}`; };
     cS.addEventListener("input", sync); mS.addEventListener("input", sync); sync();
     const bRun = btn("Run", () => { if (timer) { clearInterval(timer); timer = null; bRun.textContent = "Run"; } else { bRun.textContent = "Pause"; timer = setInterval(() => { next(); if (gen >= 200) { clearInterval(timer); timer = null; bRun.textContent = "Run"; } }, 120); } });
-    host.append(h("div", { class: "w-toolbar" }, btn("New population", init), btn("Next generation", next), bRun, cl, cS, ml, mS), h("div", { style: "display:grid;grid-template-columns:1.2fr 1fr;gap:1em;align-items:start" }, popEl, cv), info);
-    function init() { pop = Array.from({ length: P }, () => Array.from({ length: n }, () => (Math.random() < 0.25 ? 1 : 0))); gen = 0; hist = []; record(); draw(); }
+    const fb = [["death", "fitness: 0 if overweight"], ["pen", "fitness: value − 3·excess"]].map(([k, nm]) => { const b = btn(nm, () => { fmode = k; setOn(fb, b); init(); }); b.dataset.k = k; return b; });
+    const dS = h("input", { type: "range", min: 0.1, max: 0.7, step: 0.05, value: dens }), dl = h("label");
+    const dsync = () => { dens = +dS.value; dl.textContent = `initial P(bit = 1) = ${dens.toFixed(2)}`; }; dS.addEventListener("input", dsync); dS.addEventListener("change", init); dsync();
+    host.append(h("div", { class: "w-toolbar" }, btn("New population", init), btn("Next generation", next), bRun, cl, cS, ml, mS), h("div", { class: "w-toolbar" }, ...fb, dl, dS), h("div", { style: "display:grid;grid-template-columns:1.2fr 1fr;gap:1em;align-items:start" }, popEl, cv), info);
+    function init() { if (timer) { clearInterval(timer); timer = null; bRun.textContent = "Run"; } pop = Array.from({ length: P }, () => Array.from({ length: n }, () => (Math.random() < dens ? 1 : 0))); gen = 0; hist = []; record(); draw(); }
     function tour() { const a = pop[Math.floor(Math.random() * P)], b = pop[Math.floor(Math.random() * P)]; return fit(a) >= fit(b) ? a : b; }
     function next() {
       const sorted = pop.slice().sort((a, b) => fit(b) - fit(a)); const nxt = [sorted[0].slice(), sorted[1].slice()]; // elitism: the 2 fittest pass unchanged
@@ -885,18 +891,20 @@
       }
       pop = nxt; gen++; record(); draw();
     }
-    function record() { const f = pop.map(fit); hist.push([Math.max(...f), f.reduce((s, x) => s + x, 0) / P]); }
+    function record() { const f = pop.map(fit); hist.push([Math.max(...pop.map(feas)), Math.max(0, f.reduce((s, x) => s + x, 0) / P)]); }
     function draw() {
       const sorted = pop.slice().sort((a, b) => fit(b) - fit(a));
-      popEl.replaceChildren(...sorted.map((c) => h("div", { style: "display:flex;gap:2px;align-items:center" }, ...c.map((b) => h("div", { style: `width:14px;height:16px;border-radius:3px;background:${b ? "var(--accent)" : "var(--line)"}` })), h("span", { class: "mono", style: `font-size:0.45em;margin-left:6px;${fit(c) === 0 ? "color:var(--bad)" : ""}` }, String(fit(c))))));
+      popEl.replaceChildren(...sorted.map((c) => h("div", { style: "display:flex;gap:2px;align-items:center" }, ...c.map((b) => h("div", { style: `width:14px;height:16px;border-radius:3px;background:${b ? "var(--accent)" : "var(--line)"}` })), h("span", { class: "mono", style: `font-size:0.45em;margin-left:6px;${wv(c)[0] > Wmax ? "color:var(--bad)" : ""}` }, String(fit(c))))));
       const g = cv.getContext("2d"), Wc = cv.width, Hc = cv.height; g.clearRect(0, 0, Wc, Hc);
       const X = (i) => 40 + i / Math.max(10, hist.length - 1) * (Wc - 60), Y = (v) => Hc - 30 - v / (opt * 1.1) * (Hc - 50);
       g.setLineDash([6, 5]); g.strokeStyle = cssVar("--ok"); g.lineWidth = 2; g.beginPath(); g.moveTo(40, Y(opt)); g.lineTo(Wc - 20, Y(opt)); g.stroke(); g.setLineDash([]);
       [[0, "--accent"], [1, "--hot"]].forEach(([k, c]) => { g.strokeStyle = cssVar(c); g.lineWidth = 3; g.beginPath(); hist.forEach((x, i) => (i ? g.lineTo(X(i), Y(x[k])) : g.moveTo(X(i), Y(x[k])))); g.stroke(); });
       g.font = "16px JetBrains Mono, monospace"; g.fillStyle = cssVar("--accent"); g.fillText("best", 44, 20); g.fillStyle = cssVar("--hot"); g.fillText("average", 100, 20); g.fillStyle = cssVar("--ok"); g.fillText("optimum " + opt, 190, 20);
       const b = hist[hist.length - 1];
-      info.innerHTML = `Generation <b>${gen}</b> · best fitness <b>${b[0]}</b> (optimum ${opt}) · average ${b[1].toFixed(1)} · each row = a chromosome (blue bit = item in the knapsack), red fitness 0 = overweight (W &gt; ${Wmax})`;
+      const nOver = pop.filter((c) => wv(c)[0] > Wmax).length;
+      info.innerHTML = `Generation <b>${gen}</b> · best feasible value <b>${b[0]}</b> (optimum ${opt}) · average fitness ${b[1].toFixed(1)} · overweight: <b>${nOver}</b> of ${P} · each row = a chromosome (blue bit = item in), red = overweight (W &gt; ${Wmax})`;
     }
+    setOn(fb, fb[0]);
     init();
   });
 
@@ -942,4 +950,234 @@
     init(7);
     return { repaint: draw };
   });
+  /* =======================================================
+     12. Acceptance probability P = e^(−Δ/T): the intuition
+     Δ > 0 = how much WORSE the move is (cost form)
+     ======================================================= */
+  register("accept", (host, d) => {
+    let D = 2, T = 2, dots = [];
+    const Tof = (v) => 0.1 * Math.pow(100, v / 100), vOf = (t) => 100 * Math.log(t / 0.1) / Math.log(100);
+    const cA = h("canvas", { width: 600, height: 340 }), cB = h("canvas", { width: 600, height: 340 });
+    const dS = h("input", { type: "range", min: 0, max: 10, step: 0.1, value: D }), tS = h("input", { type: "range", min: 0, max: 100, step: 1, value: vOf(T) });
+    const dl = h("label"), tl = h("label"), out = h("div", { class: "w-caption" }), roll = h("div", { style: "display:flex;flex-wrap:wrap;gap:3px;min-height:16px;margin-top:10px" });
+    dS.addEventListener("input", () => { D = +dS.value; dots = []; draw(); });
+    tS.addEventListener("input", () => { T = Tof(+tS.value); dots = []; draw(); });
+    const bRoll = btn("Try this worse move 100 times", () => { const p = Math.exp(-D / T); dots = Array.from({ length: 100 }, () => Math.random() < p); draw(); });
+    host.append(h("div", { class: "w-toolbar" }, dl, dS, tl, tS, bRoll), h("div", { style: "display:grid;grid-template-columns:1fr 1fr;gap:1em" }, cA, cB), roll, out);
+    function axes(g, Wc, Hc, xmax, xlab, title) {
+      const X = (x) => 60 + x / xmax * (Wc - 80), Y = (p) => Hc - 45 - p * (Hc - 85);
+      g.clearRect(0, 0, Wc, Hc); g.strokeStyle = cssVar("--line"); g.lineWidth = 1.5; g.fillStyle = cssVar("--muted"); g.font = "17px JetBrains Mono, monospace";
+      [0, 0.25, 0.5, 0.75, 1].forEach((p) => { g.beginPath(); g.moveTo(60, Y(p)); g.lineTo(Wc - 20, Y(p)); g.stroke(); g.fillText(p.toFixed(2), 4, Y(p) + 6); });
+      for (let x = 0; x <= xmax; x += 2) g.fillText(String(x), X(x) - 6, Hc - 22);
+      g.fillText(xlab, Wc / 2 - 70, Hc - 2); g.fillStyle = cssVar("--ink"); g.font = "bold 18px JetBrains Mono, monospace"; g.fillText(title, 64, 22);
+      return { X, Y };
+    }
+    function curve(g, X, Y, f, xmax, color, w, dash) { g.strokeStyle = color; g.lineWidth = w; g.setLineDash(dash || []); g.beginPath(); for (let i = 0; i <= 200; i++) { const x = i / 200 * xmax; i ? g.lineTo(X(x), Y(f(x))) : g.moveTo(X(x), Y(f(x))); } g.stroke(); g.setLineDash([]); }
+    function marker(g, X, Y, x, p, Hc) { g.strokeStyle = cssVar("--hot"); g.lineWidth = 2; g.setLineDash([5, 5]); g.beginPath(); g.moveTo(X(x), Hc - 45); g.lineTo(X(x), Y(p)); g.lineTo(60, Y(p)); g.stroke(); g.setLineDash([]); g.fillStyle = cssVar("--hot"); g.beginPath(); g.arc(X(x), Y(p), 9, 0, 7); g.fill(); }
+    function draw() {
+      const p = Math.exp(-D / T);
+      dl.textContent = `worsening Δ = ${D.toFixed(1)}`; tl.textContent = `temperature T = ${T < 1 ? T.toFixed(2) : T.toFixed(1)}`;
+      // left: P vs Δ for fixed T (plus faint curves for other T)
+      let g = cA.getContext("2d"), a = axes(g, cA.width, cA.height, 10, "worsening Δ →", "P vs Δ  (T fixed)");
+      [0.5, 1, 5, 10].forEach((t) => { curve(g, a.X, a.Y, (x) => Math.exp(-x / t), 10, cssVar("--line"), 2); });
+      g.font = "14px JetBrains Mono, monospace"; g.fillStyle = cssVar("--muted"); [5, 10].forEach((t) => g.fillText("T=" + t, a.X(10) - 50, a.Y(Math.exp(-10 / t)) - 6));
+      curve(g, a.X, a.Y, (x) => Math.exp(-x / T), 10, cssVar("--accent"), 4); marker(g, a.X, a.Y, D, p, cA.height);
+      // right: P vs T for fixed Δ
+      g = cB.getContext("2d"); a = axes(g, cB.width, cB.height, 10, "temperature T →", "P vs T  (Δ fixed)");
+      curve(g, a.X, a.Y, (t) => (t < 1e-3 ? 0 : Math.exp(-D / t)), 10, cssVar("--bad"), 4); marker(g, a.X, a.Y, Math.min(T, 10), p, cB.height);
+      roll.replaceChildren(...dots.map((ok) => h("span", { style: `width:11px;height:11px;border-radius:50%;background:${ok ? "var(--ok)" : "var(--line)"}` })));
+      const acc = dots.filter(Boolean).length;
+      out.innerHTML = `exponent −Δ/T = <b>${(-D / T).toFixed(2)}</b> ≤ 0 → P = e<sup>${(-D / T).toFixed(2)}</sup> = <b>${p.toFixed(3)}</b> &nbsp;(always between 0 and 1)` + (dots.length ? ` · <span class="ok">accepted ${acc} of 100</span>` : "");
+    }
+    draw();
+    return { repaint: draw };
+  });
+
+  /* =======================================================
+     13. SA lab: the complete process on the TSP with an explicit
+     cooling schedule (T₀, α, L steps per temperature, stop rule)
+     ======================================================= */
+  register("salab", (host, d) => {
+    const W = 520, H = 380, n = parseInt(d.n || "30", 10), Tmin = 0.5;
+    let pts = [], tour = [], T = 0, T0 = 300, alpha = 0.95, L = Math.min(600, Math.round(n / 2) * 10), sched = "geo", k = 0, K = 0, hist = [], timer = null, best = Infinity, cur = 0, done = false, citySeed = 11, runSeed = 1, r = Math.random, idle = 0;
+    const sv = mkSvg(W, H), cv = h("canvas", { width: 600, height: 400 }), info = h("div", { class: "w-caption" });
+    const logS = (min, max) => ({ to: (v) => min * Math.pow(max / min, v / 100), from: (x) => 100 * Math.log(x / min) / Math.log(max / min) });
+    const tMap = logS(1, 3000);
+    const tS = h("input", { type: "range", min: 0, max: 100, step: 1, value: tMap.from(T0) }), aS = h("input", { type: "range", min: 0.8, max: 0.99, step: 0.01, value: alpha }), lS = h("input", { type: "range", min: 10, max: 600, step: 10, value: L });
+    const tl = h("label"), al = h("label"), ll = h("label");
+    const labels = () => { tl.textContent = `T₀ = ${T0.toFixed(0)}`; al.textContent = sched === "lin" ? `levels K = ${K}` : `α = ${alpha.toFixed(2)}`; ll.textContent = `L = ${L} moves / level`; };
+    tS.addEventListener("input", () => { T0 = tMap.to(+tS.value); reset(); }); aS.addEventListener("input", () => { alpha = +aS.value; reset(); }); lS.addEventListener("input", () => { L = +lS.value; reset(); });
+    const sb = [["geo", "Geometric T ← α·T"], ["lin", "Linear"], ["hc", "T = 0 (hill climbing)"]].map(([kk, nm]) => { const b = btn(nm, () => { sched = kk; setOn(sb, b); reset(); }); b.dataset.k = kk; return b; });
+    const bRun = btn("Run", toggle);
+    host.append(h("div", { class: "w-toolbar" }, ...sb, btn("Auto T₀", autoT0, "Choose T₀ so that ≈ 80% of worse moves are accepted at the start"), bRun, btn("One level", () => { stop(); level(); draw(); }), btn("Restart", reset), btn("New start tour", () => { runSeed++; reset(); }), btn("New cities", () => { citySeed++; seedPts(); reset(); })),
+      h("div", { class: "w-toolbar" }, tl, tS, al, aS, ll, lS),
+      h("div", { style: "display:grid;grid-template-columns:0.9fr 1.1fr;gap:1em;align-items:center" }, sv, cv), info);
+    setOn(sb, sb[0]);
+    function seedPts() { const q = rng(citySeed * 7919); pts = Array.from({ length: n }, () => ({ x: 20 + q() * (W - 40), y: 20 + q() * (H - 40) })); }
+    const dist = (a, b) => Math.hypot(pts[a].x - pts[b].x, pts[a].y - pts[b].y);
+    const len = () => { let s = 0; for (let i = 0; i < n; i++) s += dist(tour[i], tour[(i + 1) % n]); return s; };
+    function startTour() { r = rng(runSeed * 104729 + 17); tour = pts.map((_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [tour[i], tour[j]] = [tour[j], tour[i]]; } }
+    function propose() { let i = Math.floor(r() * n), j = Math.floor(r() * n); if (i > j) [i, j] = [j, i]; if (j - i < 2 || (i === 0 && j === n - 1)) return null; const a = tour[i], b = tour[i + 1], c = tour[j], e = tour[(j + 1) % n]; return { i, j, dE: dist(a, c) + dist(b, e) - dist(a, b) - dist(c, e) }; }
+    function apply(m) { let x = m.i + 1, y = m.j; while (x < y) { [tour[x], tour[y]] = [tour[y], tour[x]]; x++; y--; } }
+    function autoT0() { stop(); startTour(); let s = 0, c = 0; for (let t = 0; t < 400; t++) { const m = propose(); if (m && m.dE > 0) { s += m.dE; c++; } } T0 = Math.max(1, Math.min(3000, -(s / c) / Math.log(0.8))); tS.value = tMap.from(T0); sb.forEach((b) => b.dataset.k === "hc" && b.classList.contains("on") && (sched = "geo", setOn(sb, sb[0]))); reset(); info.innerHTML += ` · <span class="ok">Auto T₀: mean worsening ${(s / c).toFixed(0)} → T₀ = ${T0.toFixed(0)}</span>`; }
+    function reset() {
+      stop(); startTour(); k = 0; done = false; idle = 0;
+      K = Math.max(1, Math.ceil(Math.log(Tmin / T0) / Math.log(alpha)));      // same number of levels for geometric and linear
+      T = sched === "hc" ? 0 : T0; cur = len(); best = cur; hist = [{ k: 0, T, cur, best, rate: null }];
+      aS.disabled = false; labels(); draw();
+    }
+    function level() {
+      if (done) return;
+      let worse = 0, accW = 0, accAny = 0;
+      for (let s = 0; s < L; s++) {
+        const m = propose(); if (!m) continue;
+        if (m.dE <= 0) { apply(m); cur += m.dE; if (m.dE < 0) accAny++; }
+        else { worse++; if (T > 0 && r() < Math.exp(-m.dE / T)) { apply(m); cur += m.dE; accW++; accAny++; } }
+        if (cur < best - 1e-9) best = cur;
+      }
+      k++; idle = accAny ? 0 : idle + 1;
+      hist.push({ k, T, cur, best, rate: worse ? accW / worse : 0 });
+      if (sched === "geo") T *= alpha; else if (sched === "lin") T = Math.max(0, T0 * (1 - k / K));
+      if ((sched !== "hc" && (T < Tmin || k >= K)) || idle >= 5 || k > 2000) done = true;
+    }
+    function toggle() { if (timer) stop(); else { if (done) reset(); bRun.textContent = "Pause"; timer = setInterval(() => { for (let q = 0; q < 2; q++) level(); draw(); if (done) stop(); }, 40); } }
+    function stop() { clearInterval(timer); timer = null; bRun.textContent = "Run"; }
+    function draw() {
+      sv.replaceChildren();
+      sv.append(S("polygon", { points: tour.map((i) => pts[i].x + "," + pts[i].y).join(" "), style: "fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round" }));
+      pts.forEach((p) => sv.append(S("circle", { cx: p.x, cy: p.y, r: 5, style: "fill:var(--ink)" })));
+      const g = cv.getContext("2d"), Wc = cv.width, Hc = cv.height; g.clearRect(0, 0, Wc, Hc);
+      const kmax = Math.max(10, sched === "hc" ? hist.length : K + 1), X = (x) => 70 + x / kmax * (Wc - 90);
+      const panel = (top, hgt, title, color, series, lo, hi) => {
+        const Y = (v) => top + hgt - (v - lo) / Math.max(1e-9, hi - lo) * hgt;
+        g.strokeStyle = cssVar("--line"); g.lineWidth = 1; g.strokeRect(70, top, Wc - 90, hgt);
+        g.font = "15px JetBrains Mono, monospace"; g.fillStyle = cssVar("--muted"); g.fillText(hi >= 10 ? hi.toFixed(0) : hi.toFixed(1), 4, top + 12); g.fillText(lo >= 10 ? lo.toFixed(0) : lo.toFixed(1), 4, top + hgt);
+        series.forEach(([key, col, wdt, dash], si) => { g.strokeStyle = cssVar(col); g.lineWidth = wdt; g.setLineDash(dash || []); g.beginPath(); let first = true; hist.forEach((p) => { if (p[key] == null) return; first ? g.moveTo(X(p.k), Y(p[key])) : g.lineTo(X(p.k), Y(p[key])); first = false; }); g.stroke(); g.setLineDash([]); });
+        g.fillStyle = cssVar(color); g.font = "bold 16px JetBrains Mono, monospace"; g.textAlign = "right"; g.fillText(title, Wc - 26, top + 18); g.textAlign = "left";
+      };
+      const cmax = Math.max(...hist.map((p) => p.cur)), cmin = Math.min(...hist.map((p) => p.best));
+      panel(8, 128, "tour length: current (blue), best (green)", "--accent", [["cur", "--accent", 2.5], ["best", "--ok", 2, [6, 4]]], cmin * 0.95, cmax);
+      panel(158, 88, "temperature T(k)", "--bad", [["T", "--bad", 2.5]], 0, Math.max(T0, 1));
+      panel(272, 88, "% of worse moves accepted", "--hot", [["rate", "--hot", 2.5]], 0, 1);
+      g.fillStyle = cssVar("--muted"); g.font = "15px JetBrains Mono, monospace"; g.fillText("temperature level k →", Wc / 2 - 60, Hc - 6);
+      const last = hist[hist.length - 1];
+      info.innerHTML = `level k = <b>${k}</b>${sched === "hc" ? "" : " of " + K} · T = <b>${(sched === "hc" ? 0 : (last.T ?? T)).toFixed(2)}</b> · L = ${L} moves per level` + (last.rate != null ? ` · worse moves accepted: <b>${Math.round(last.rate * 100)}%</b>` : "") + ` · current <b>${cur.toFixed(0)}</b> · best <b>${best.toFixed(0)}</b> · total moves ${(k * L).toLocaleString()}` + (done ? ` · <span class="ok">stopped (${sched !== "hc" && (T < Tmin || k >= K) ? "T reached T_min" : "frozen: 5 levels with no accepted move"})</span>` : "");
+    }
+    seedPts(); reset();
+    return { repaint: draw };
+  });
+
+  /* =======================================================
+     14. Encoding: genotype (chromosome) ↔ phenotype (solution)
+     tabs: knapsack bits · number in binary · TSP permutation
+     ======================================================= */
+  register("gaencode", (host, d) => {
+    const IT = [["A", 7, 5], ["B", 2, 4], ["C", 1, 7], ["D", 9, 2]], WM = 15; // his example: weights 7,2,1,9; values $5,$4,$7,$2
+    let tab = d.tab || "knap", bits = [1, 0, 0, 1], xb = [0, 1, 0, 1, 1], perm = null, p2 = null, child = null, cmode = null;
+    const body = h("div"), out = h("div", { class: "w-caption" });
+    const tb = [["knap", "Knapsack → bit string"], ["num", "Number → binary"], ["tsp", "TSP → permutation"]].map(([k, nm]) => { const b = btn(nm, () => { tab = k; setOn(tb, b); draw(); }); b.dataset.k = k; return b; });
+    host.append(h("div", { class: "w-toolbar" }, ...tb), body, out);
+    setOn(tb, tb.find((b) => b.dataset.k === tab));
+    const bitCell = (v, on, extra) => h("div", { class: "cell " + (v ? "act" : ""), style: "cursor:pointer;min-width:2.1em;font-size:0.8em;" + (extra || ""), onclick: on }, String(v));
+    const fitK = (c) => { let w = 0, v = 0; c.forEach((b, i) => { if (b) { w += IT[i][1]; v += IT[i][2]; } }); return { w, v, f: w > WM ? 0 : v }; };
+    const f5 = (x) => 31 * x - x * x;
+    const CITY = [[60, 60], [250, 40], [400, 110], [380, 260], [190, 290], [50, 200]], CN = "ABCDEF";
+    const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    function newParents() { perm = shuffle([0, 1, 2, 3, 4, 5]); p2 = shuffle([0, 1, 2, 3, 4, 5]); child = null; cmode = null; }
+    newParents(); perm = [0, 1, 2, 3, 4, 5]; p2 = [2, 4, 0, 5, 3, 1];
+    function draw() {
+      body.replaceChildren();
+      if (tab === "knap") {
+        const { w, v, f } = fitK(bits);
+        const chrom = h("div", { style: "display:flex;gap:6px;align-items:end" }, ...bits.map((b, i) => h("div", { style: "text-align:center" }, bitCell(b, () => { bits[i] ^= 1; draw(); }), h("div", { class: "mono small muted" }, IT[i][0]))));
+        const items = h("div", { style: "display:flex;gap:6px;flex-wrap:wrap" }, ...IT.map((it, i) => h("div", { class: "card", style: `padding:.25em .5em;font-size:.55em;opacity:${bits[i] ? 1 : 0.3}` }, h("b", {}, it[0]), ` ${it[1]} kg · $${it[2]}`)));
+        const pct = Math.min(1, w / 20);
+        const bar = h("div", { style: "position:relative;height:22px;background:var(--line);border-radius:11px;overflow:hidden;width:100%" }, h("div", { style: `width:${pct * 100}%;height:100%;background:${w > WM ? "var(--bad)" : "var(--ok)"}` }), h("div", { style: `position:absolute;left:${WM / 20 * 100}%;top:0;bottom:0;border-left:3px dashed var(--ink)` }));
+        // fitness of all 16 chromosomes
+        const sv = mkSvg(560, 230); const all = []; for (let m = 0; m < 16; m++) { const c = [0, 1, 2, 3].map((i) => (m >> (3 - i)) & 1); all.push([c, fitK(c).f]); }
+        const curM = bits.reduce((s, b) => s * 2 + b, 0);
+        all.forEach(([c, ff], m) => { const x = 18 + m * 34, hh = ff / 17 * 170; sv.append(S("rect", { x, y: 190 - hh, width: 26, height: Math.max(hh, 2), rx: 3, style: `fill:${m === curM ? "var(--hot)" : ff ? "var(--accent)" : "var(--bad)"};opacity:${m === curM ? 1 : 0.55}` })); sv.append(S("text", { x: x + 13, y: 205, "text-anchor": "middle", "font-size": 9.5, class: "mono" }, c.join(""))); if (ff) sv.append(S("text", { x: x + 13, y: 185 - hh, "text-anchor": "middle", "font-size": 12 }, String(ff))); });
+        sv.append(S("text", { x: 18, y: 225, "font-size": 13, style: "fill:var(--muted)" }, "fitness of ALL 16 chromosomes (red = overweight → 0) · orange = yours"));
+        body.append(h("div", { style: "display:grid;grid-template-columns:1fr 1.15fr;gap:1.2em;align-items:center" },
+          h("div", { style: "display:flex;flex-direction:column;gap:.5em" }, h("div", { class: "small muted" }, "GENOTYPE (what the GA manipulates) — click a bit"), chrom, h("div", { class: "small muted" }, "↓ decode: bit i = 1 ⇔ item i goes in"), h("div", { class: "small muted" }, "PHENOTYPE (the actual solution)"), items, bar, h("div", { class: "mono small" }, `weight ${w} / ${WM} kg · value $${v}`)), sv));
+        out.innerHTML = `fitness(${bits.join("")}) = ${w > WM ? `<span class="bad">0</span> because weight ${w} &gt; ${WM}` : `value = <b>${v}</b> (weight ${w} ≤ ${WM})`} · the best chromosome is 1110 → 16`;
+      } else if (tab === "num") {
+        const x = xb.reduce((s, b) => s * 2 + b, 0);
+        const chrom = h("div", { style: "display:flex;gap:6px;align-items:end" }, ...xb.map((b, i) => h("div", { style: "text-align:center" }, bitCell(b, () => { xb[i] ^= 1; draw(); }), h("div", { class: "mono small muted" }, String(1 << (4 - i))))));
+        const sv = mkSvg(600, 260), X = (v) => 40 + v / 31 * 540, Y = (v) => 230 - v / 250 * 200;
+        const pp = []; for (let v = 0; v <= 31; v++) pp.push(`${X(v)},${Y(f5(v))}`);
+        sv.append(S("polyline", { points: pp.join(" "), style: "fill:none;stroke:var(--accent);stroke-width:3" }));
+        for (let v = 0; v <= 31; v++) sv.append(S("circle", { cx: X(v), cy: Y(f5(v)), r: 3, style: "fill:var(--accent)" }));
+        [0, 8, 16, 24, 31].forEach((v) => sv.append(S("text", { x: X(v), y: 252, "text-anchor": "middle", "font-size": 13, class: "mono" }, String(v))));
+        sv.append(S("circle", { cx: X(x), cy: Y(f5(x)), r: 10, style: "fill:var(--hot);stroke:#fff;stroke-width:2" }));
+        sv.append(S("text", { x: 300, y: 18, "text-anchor": "middle", "font-size": 15 }, "f(x) = 31x − x² on x ∈ {0,…,31}: maximum at x = 15 and x = 16 (f = 240)"));
+        body.append(h("div", { style: "display:grid;grid-template-columns:0.8fr 1.2fr;gap:1.2em;align-items:center" },
+          h("div", { style: "display:flex;flex-direction:column;gap:.5em" }, h("div", { class: "small muted" }, "GENOTYPE: 5 bits — click to flip (= a mutation)"), chrom, h("div", { class: "small muted" }, "↓ decode: x = Σ bit · weight"), h("div", { class: "mono" }, `x = ${x}`), h("div", { class: "mono" }, `fitness f(${x}) = ${f5(x)}`),
+            h("div", { class: "w-toolbar" }, btn("x = 15 (01111)", () => { xb = [0, 1, 1, 1, 1]; draw(); }), btn("x = 16 (10000)", () => { xb = [1, 0, 0, 0, 0]; draw(); }))), sv));
+        out.innerHTML = `<b>Hamming cliff:</b> 15 = 01111 and 16 = 10000 are neighbors as numbers but differ in all 5 bits; flipping the first bit moves x by 16. <span class="muted">The encoding decides which solutions are "close" for the GA (Gray code fixes this).</span>`;
+      } else {
+        const sv = mkSvg(460, 330);
+        const drawTour = (t, col, dash) => { const ok = new Set(t).size === t.length; const pts = t.map((c) => CITY[c].join(",")).join(" "); sv.append(S("polygon", { points: pts, style: `fill:none;stroke:${ok ? col : "var(--bad)"};stroke-width:3;${dash ? "stroke-dasharray:7 6" : ""}` })); };
+        drawTour(child || perm, "var(--accent)");
+        CITY.forEach(([x, y], i) => { const miss = child && !child.includes(i); sv.append(S("circle", { cx: x, cy: y, r: 16, style: `fill:${miss ? "var(--bad)" : "var(--surface)"};stroke:var(--ink);stroke-width:2` })); sv.append(S("text", { x, y: y + 6, "text-anchor": "middle", "font-size": 17, "font-weight": 700 }, CN[i])); });
+        const row = (lab, t, cut, mark) => h("div", { style: "display:flex;gap:4px;align-items:center" }, h("span", { class: "mono small", style: "width:5.2em" }, lab), ...t.map((c, i) => { const dup = mark && t.indexOf(c) !== i; return h("div", { class: "cell " + (dup ? "" : i < cut ? "act" : "ref"), style: "min-width:1.7em;font-size:.7em;" + (dup ? "background:var(--bad-soft,#ffe3e3);border-color:var(--bad)" : "") }, CN[c]); }));
+        const cut = 3;
+        const left = h("div", { style: "display:flex;flex-direction:column;gap:.45em" },
+          h("div", { class: "small muted" }, "GENOTYPE = the visiting order (a permutation)"), row("parent 1", perm, cut), row("parent 2", p2, cut > 0 ? 0 : 0), child ? row("child", child, cut, true) : h("div", { class: "small muted" }, "Choose a crossover ↓"),
+          h("div", { class: "w-toolbar" }, btn("Single-point (bit style)", () => { child = perm.slice(0, cut).concat(p2.slice(cut)); cmode = "sp"; draw(); }), btn("Order crossover (OX)", () => { child = perm.slice(0, cut).concat(p2.filter((c) => !perm.slice(0, cut).includes(c))); cmode = "ox"; draw(); }), btn("Swap mutation", () => { const c = (child || perm).slice(); const i = Math.floor(Math.random() * 6); let j = Math.floor(Math.random() * 5); if (j >= i) j++; [c[i], c[j]] = [c[j], c[i]]; child = c; cmode = "sw"; draw(); }), btn("New parents", () => { newParents(); draw(); })));
+        body.append(h("div", { style: "display:grid;grid-template-columns:1.15fr 0.85fr;gap:1em;align-items:center" }, left, sv));
+        const missing = child ? [0, 1, 2, 3, 4, 5].filter((c) => !child.includes(c)).map((c) => CN[c]) : [];
+        out.innerHTML = !child ? `The phenotype is the tour drawn on the map. Cut point after position ${cut}.` : missing.length ? `<span class="bad">Invalid child:</span> repeats a city and never visits ${missing.join(", ")}. Bit-string crossover does not respect a permutation encoding.` : cmode === "ox" ? `<span class="ok">Valid tour.</span> OX keeps parent 1's first block and fills the rest in parent 2's order, skipping cities already used.` : `<span class="ok">Valid tour.</span> Swapping two positions always keeps a permutation.`;
+      }
+    }
+    draw();
+    return { repaint: draw };
+  });
+
+  /* =======================================================
+     15. One GA generation by hand (the 4-item example, W = 15)
+     ======================================================= */
+  register("gastep", (host) => {
+    const IT = [[7, 5], [2, 4], [1, 7], [9, 2]], WM = 15;
+    const ev = (s) => { let w = 0, v = 0; [...s].forEach((b, i) => { if (b === "1") { w += IT[i][0]; v += IT[i][1]; } }); return { w, v, f: w > WM ? 0 : v }; };
+    const P0 = ["0100", "0101", "1111", "0010", "1000", "1010"];
+    const box = h("div", { style: "display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:1.2em;align-items:start" });
+    const stepper = Stepper(draw);
+    host.append(box, stepper.bar, stepper.caption);
+    const chrom = (s, opts = {}) => h("div", { style: `display:flex;gap:3px;align-items:center;${opts.dim ? "opacity:.3" : ""}` },
+      opts.tag ? h("span", { class: "mono small muted", style: "width:2.2em" }, opts.tag) : null,
+      ...[...s].map((b, i) => h("div", { class: "cell " + (opts.mut === i ? "mid" : opts.cut != null ? (i < opts.cut ? "act" : "ref") : b === "1" ? "act" : ""), style: "min-width:1.5em;font-size:.6em;padding:.1em .2em" }, b)),
+      opts.fit != null ? h("span", { class: "mono small", style: `margin-left:.5em;${opts.fit === 0 ? "color:var(--bad)" : ""}${opts.hl ? ";font-weight:700;color:var(--ok)" : ""}` }, opts.fit === "?" ? "f = ?" : `f = ${opts.fit}` + (opts.w != null ? ` (${opts.w} kg)` : "")) : null);
+    const F = [];
+    const base = { eval: false, mid: [], next: [] };
+    const push = (o) => F.push(Object.assign({}, base, F.length ? F[F.length - 1] : {}, o));
+    push({ msg: "Generation 0: six random chromosomes. Bit i = 1 ⇔ item i is packed (A 7 kg $5 · B 2 kg $4 · C 1 kg $7 · D 9 kg $2 · W = 15)." });
+    push({ eval: true, msg: "<b>Evaluate</b>: decode each chromosome and compute its fitness. 1111 weighs 19 kg &gt; 15 → fitness 0. Average = 34/6 ≈ 5.7, best = 12." });
+    push({ next: [["1010", "elite"], ["0010", "elite"]], hl: ["1010", "0010"], msg: "<b>Elitism / reproduction</b>: the two fittest (12 and 7) pass unchanged to the next generation." });
+    push({ hl: ["0100", "1111"], mid: [["Tournament 1", "0100 vs 1111 → <b>0100</b> wins (4 &gt; 0)"]], msg: "<b>Tournament selection</b>: pick two at random; the fitter one becomes a parent." });
+    push({ hl: ["1000", "0010"], mid: [["Tournament 1", "0100 vs 1111 → <b>0100</b> wins (4 &gt; 0)"], ["Tournament 2", "1000 vs 0010 → <b>0010</b> wins (7 &gt; 5)"]], msg: "Second tournament. Note: the selection only looks at fitness — never at the bits." });
+    push({ hl: [], cross: true, msg: "<b>Crossover</b> (happens with probability p<sub>c</sub> ≈ 0.6): cut after bit 2 and swap the tails." });
+    push({ kids: ["0110", "0000"], msg: "Children: 01|10 → fitness 11 (B + C, 3 kg) and 00|00 → fitness 0 (empty knapsack)." });
+    push({ mut: 0, kids: ["0110", "0000"], msg: "<b>Mutation</b>: each bit flips with probability p<sub>m</sub> ≈ 0.01–0.02. Here (rare!) bit A of the first child flips…" });
+    push({ mut: 0, kids: ["1110", "0000"], next: [["1010", "elite"], ["0010", "elite"], ["1110", "child"], ["0000", "child"]], msg: "…1110 = A + B + C: 10 kg, $16 — the optimum! Both children enter the next generation." });
+    push({ mut: null, next: [["1010", "elite"], ["0010", "elite"], ["1110", "child"], ["0000", "child"], ["1010", "copy"], ["0101", "copy"]], msg: "Repeat selection → crossover → mutation until the new population is full (here the last pair did not cross: copies)." });
+    push({ done: true, msg: "Generation 1: best 12 → <b>16</b>, average 5.7 → <b>8.8</b>. The GA never looked inside the problem: only <b>encoding + fitness</b> connect it to the knapsack." });
+    function draw(f) {
+      const left = h("div", { style: "display:flex;flex-direction:column;gap:5px" }, h("div", { class: "small muted" }, "Generation 0"),
+        ...P0.map((s) => { const e = ev(s); return chrom(s, { fit: f.eval ? e.f : "?", w: f.eval ? e.w : null, hl: (f.hl || []).includes(s), dim: f.hl && f.hl.length && !f.hl.includes(s) && f.mid.length }); }));
+      const mid = h("div", { style: "display:flex;flex-direction:column;gap:6px" }, h("div", { class: "small muted" }, "Operators"),
+        ...f.mid.map(([t, s]) => h("div", { class: "card", style: "padding:.25em .6em;font-size:.55em" }, h("b", {}, t + ": "), h("span", { html: s }))));
+      if (f.cross || f.kids) {
+        mid.append(h("div", { class: "small muted", style: "margin-top:.3em" }, "parents (cut after bit 2)"), chrom("0100", { cut: 2 }), chrom("0010", { cut: 2 }));
+        if (f.kids) { mid.append(h("div", { class: "small muted" }, "children"), ...f.kids.map((k, j) => { const e = ev(k); return chrom(k, { fit: e.f, mut: j === 0 && f.mut === 0 ? 0 : null, hl: e.f === 16 }); })); }
+      }
+      const right = h("div", { style: "display:flex;flex-direction:column;gap:5px" }, h("div", { class: "small muted" }, "Generation 1"),
+        ...f.next.map(([s, why]) => { const e = ev(s); return h("div", { style: "display:flex;gap:.4em;align-items:center" }, chrom(s, { fit: e.f, hl: e.f === 16 }), h("span", { class: "small muted" }, why)); }));
+      if (f.done) right.append(h("div", { class: "mono small" }, "best 16 · avg 8.8"));
+      box.replaceChildren(left, mid, right);
+    }
+    stepper.set(F);
+    return { stepper };
+  });
+
 })();

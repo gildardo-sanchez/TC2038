@@ -59,11 +59,12 @@ Note:
 <li><span class="t">0:05</span> Iterative improvement: state, neighbors, objective</li>
 <li><span class="t">0:12</span> Hill climbing & its traps</li>
 <li><span class="t">0:28</span> <b>Pulse check 1</b></li>
-<li><span class="t">0:33</span> Simulated annealing</li>
-<li><span class="t">0:55</span> <b>Pulse check 2</b></li>
-<li><span class="t">1:00</span> Genetic algorithms</li>
-<li><span class="t">1:15</span> Ant colony optimization</li>
-<li><span class="t">1:27</span> <b>Pulse check 3</b> · choosing a method</li>
+<li><span class="t">0:33</span> Simulated annealing: acceptance rule</li>
+<li><span class="t">0:48</span> Cooling schedule · SA lab</li>
+<li><span class="t">0:58</span> <b>Pulse check 2</b></li>
+<li><span class="t">1:03</span> Genetic algorithms: encoding & fitness</li>
+<li><span class="t">1:22</span> Ant colony optimization</li>
+<li><span class="t">1:28</span> <b>Pulse check 3</b> · choosing a method</li>
 <li><span class="t">1:33</span> <b>Exit ticket</b></li>
 </ul>
 
@@ -74,10 +75,9 @@ Note:
 <div class="cols">
 <div>
 
-- Keep **one complete candidate solution** (not a path).
+- Keep **one complete solution** (not a path).
 - Define **neighbors**: small changes (swap two cities, flip a bit, move one queen).
 - Move to a better neighbor; repeat.
-- These algorithms do not build; they correct.
 
 </div>
 <div class="card">
@@ -115,17 +115,80 @@ Note:
 
 ---
 
-## The traps & the fixes
+## The traps
 
-<div class="cols">
-<div class="card"><h4>Traps</h4><p><b>Local maxima</b> · <b>plateaus</b> (flat: no direction) · <b>ridges</b> (every single step goes down).</p></div>
-<div class="card"><h4>Fixes</h4><p><b>Sideways moves</b> (limited) · <b>random restarts</b> · <b>stochastic</b> hill climbing (random uphill neighbor) · <b>first-choice</b> (first better neighbor).</p></div>
+<div class="cols" style="grid-template-columns:2.1fr 1fr;align-items:center">
+<div>
+<svg viewBox="0 0 900 300" style="width:100%;max-height:300px">
+<line x1="20" y1="285" x2="885" y2="285" style="stroke:var(--muted);stroke-width:1.5"/><text x="880" y="300" text-anchor="end" font-size="15" style="fill:var(--muted)">state space →</text>
+<text x="25" y="20" font-size="15" style="fill:var(--muted)">↑ objective (higher is better)</text>
+<path d="M20,250 C80,250 120,120 180,120 C240,120 260,230 300,230 C330,230 340,170 370,170 L460,170 C500,170 560,50 620,50 C680,50 700,220 740,220 C760,220 770,140 790,140 L850,140 C870,140 875,200 880,210" style="fill:none;stroke:var(--accent);stroke-width:4"/>
+<g class="fragment"><text x="620" y="36" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--ok)">global maximum</text><circle cx="620" cy="50" r="7" style="fill:var(--ok)"/></g>
+<g class="fragment"><circle cx="180" cy="120" r="11" style="fill:var(--hot)"/><text x="180" y="80" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--hot)">local maximum</text><text x="180" y="100" text-anchor="middle" font-size="14" style="fill:var(--hot)">stuck: every neighbor is lower</text></g>
+<g class="fragment"><line x1="370" y1="182" x2="460" y2="182" style="stroke:var(--bad);stroke-width:3;stroke-dasharray:6 4"/><text x="415" y="205" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--bad)">shoulder (plateau)</text><text x="415" y="224" text-anchor="middle" font-size="13" style="fill:var(--bad)">flat: no direction to follow</text>
+<line x1="790" y1="128" x2="850" y2="128" style="stroke:var(--bad);stroke-width:3;stroke-dasharray:6 4"/><text x="820" y="115" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--bad)">flat local max</text></g>
+</svg>
+</div>
+<div class="fragment">
+<svg viewBox="0 0 260 260" style="width:100%;max-height:250px">
+<polygon points="20,240 60,240 240,60 240,20 200,20 20,200" style="fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.5"/>
+<line x1="40" y1="220" x2="220" y2="40" style="stroke:var(--ok);stroke-width:3;stroke-dasharray:4 4"/>
+<circle cx="130" cy="130" r="9" style="fill:var(--hot)"/>
+<line x1="130" y1="130" x2="185" y2="130" style="stroke:var(--bad);stroke-width:3"/><polygon points="185,124 197,130 185,136" style="fill:var(--bad)"/>
+<line x1="130" y1="130" x2="130" y2="75" style="stroke:var(--bad);stroke-width:3"/><polygon points="124,75 130,63 136,75" style="fill:var(--bad)"/>
+<line x1="130" y1="130" x2="168" y2="92" style="stroke:var(--ok);stroke-width:3;stroke-dasharray:5 3"/><polygon points="164,86 176,84 172,96" style="fill:var(--ok)"/>
+<text x="200" y="150" font-size="14" style="fill:var(--bad)">↓</text><text x="110" y="70" font-size="14" style="fill:var(--bad)">↓</text>
+</svg>
+<p class="small" style="text-align:center"><b>Ridge</b> (seen from above): the summit runs diagonally, but every allowed move (↑ ↓ ← →) leaves the ridge and goes down.</p>
+</div>
+</div>
+
+Note:
+⏱ 0:20–0:24. Original drawing in the spirit of R&N Fig. 4.1. Reveal one trap per click. Ask: "you are the orange dot and you only see your neighbors — how would you know there is a higher peak?" (you can't). On a shoulder you could still go up if you walked sideways long enough; on a flat local maximum you never can. Ridge: R&N Fig. 4.4 — common in 8-queens and robotics, where the useful change requires moving two things at once.
+
+---
+
+## The fixes
+
+<div class="cols3">
+<div class="card">
+<h4>Sideways moves</h4>
+<svg viewBox="0 0 260 130" style="width:100%;max-height:120px">
+<path d="M10,120 C50,120 60,70 90,70 L170,70 C200,70 220,20 250,15" style="fill:none;stroke:var(--accent);stroke-width:3"/>
+<circle cx="95" cy="70" r="7" style="fill:var(--hot)"/>
+<line x1="105" y1="60" x2="160" y2="60" style="stroke:var(--hot);stroke-width:2.5"/><polygon points="160,54 172,60 160,66" style="fill:var(--hot)"/>
+<text x="130" y="40" text-anchor="middle" font-size="13" style="fill:var(--muted)">allow k equal moves</text>
+</svg>
+<p class="small">Accept a neighbor that is <b>as good</b> (not better), a limited number of times, to cross plateaus.</p>
+</div>
+<div class="card">
+<h4>Random restarts</h4>
+<svg viewBox="0 0 260 130" style="width:100%;max-height:120px">
+<path d="M10,110 C40,110 50,60 70,60 C90,60 100,105 120,105 C145,105 160,15 185,15 C210,15 220,90 250,90" style="fill:none;stroke:var(--accent);stroke-width:3"/>
+<circle cx="35" cy="100" r="6" style="fill:#868e96"/><circle cx="105" cy="100" r="6" style="fill:#868e96"/><circle cx="160" cy="45" r="6" style="fill:#868e96"/><circle cx="230" cy="75" r="6" style="fill:#868e96"/>
+<circle cx="70" cy="60" r="6" style="fill:var(--hot)"/><circle cx="185" cy="15" r="8" style="fill:var(--ok)"/>
+<text x="200" y="20" text-anchor="start" font-size="13" style="fill:var(--ok)">best run</text>
+</svg>
+<p class="small">Run hill climbing from <b>many random starts</b>; keep the best. Some start will be on the right hill.</p>
+</div>
+<div class="card">
+<h4>Stochastic / first-choice</h4>
+<svg viewBox="0 0 260 130" style="width:100%;max-height:120px">
+<path d="M10,120 C80,120 150,60 250,15" style="fill:none;stroke:var(--accent);stroke-width:3"/>
+<circle cx="110" cy="88" r="7" style="fill:var(--hot)"/>
+<line x1="110" y1="88" x2="170" y2="40" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:4 3"/>
+<line x1="110" y1="88" x2="175" y2="62" style="stroke:var(--hot);stroke-width:3"/><polygon points="172,55 184,59 175,68" style="fill:var(--hot)"/>
+<line x1="110" y1="88" x2="165" y2="80" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:4 3"/>
+<text x="10" y="20" text-anchor="start" font-size="13" style="fill:var(--muted)">any uphill move, at random</text>
+</svg>
+<p class="small">Pick a <b>random</b> uphill neighbor (or the <b>first</b> better one found) instead of the steepest: less greedy, cheaper per step.</p>
+</div>
 </div>
 
 <p class="small">8-queens (R&N): steepest ascent solves only <b>14%</b> of random starts (≈ 4 steps when it succeeds). With up to 100 sideways moves: <b>94%</b>. Random restarts: expected 1/p ≈ 7 restarts → essentially always solved.</p>
 
 Note:
-⏱ 0:20–0:28. Random-restart hill climbing is complete with probability approaching 1 (eventually it starts at a goal).
+⏱ 0:24–0:28. Random-restart hill climbing is complete with probability approaching 1 (eventually it starts at a goal). None of these fixes lets the climber go DOWNHILL on purpose — that is the idea of simulated annealing, next.
 
 ---
 
@@ -153,18 +216,19 @@ Note:
 
 Metallurgy: heat a metal, cool it slowly → atoms settle into a low-energy crystal.
 
-```text [2|3-6|7]
-SimulatedAnnealing(problem, schedule):
+```text [2|4-7|8|3]
+SimulatedAnnealing(problem, T₀, α, L):
     current ← initial;  T ← T₀
-    while T > T_min:
-        next ← RANDOM neighbor;  ΔE ← value(next) − value(current)
-        if ΔE > 0: current ← next                        // better: always accept
-        else: current ← next with probability e^(ΔE / T) // worse: sometimes!
-        T ← α · T                                        // cool down (0.9 < α < 1)
+    while not frozen:                                       // stopping criterion
+        repeat L times:                                     // L moves per temperature
+            next ← RANDOM neighbor;  ΔE ← value(next) − value(current)
+            if ΔE > 0: current ← next                       // better: always accept
+            else: current ← next with probability e^(ΔE / T)   // worse: sometimes!
+        T ← α · T                                           // cooling schedule
 ```
 
 Note:
-⏱ 0:33–0:38. Metropolis et al. (1953) for the acceptance rule; Kirkpatrick, Gelatt & Vecchi (1983) for optimization (chip placement). Your GA slides start with this summary of SA.
+⏱ 0:33–0:38. Metropolis et al. (1953) for the acceptance rule; Kirkpatrick, Gelatt & Vecchi (1983) for optimization (chip placement). Your GA slides start with this summary of SA. Fragments: initialize → inner loop at a FIXED temperature (L moves, your slide "Pseudocode Simulated Annealing") → cool → stop when frozen. The three knobs T₀, α, L are the cooling schedule — we come back to them in a few minutes.
 
 ---
 
@@ -186,19 +250,67 @@ $$P(\text{accept worse move}) = e^{\Delta E / T}, \qquad \Delta E < 0$$
 | −1 | 0.90 | 0.37 | 0.00005 |
 | −5 | 0.61 | 0.007 | ≈ 0 |
 
+<p class="small"><b>Same rule, two notations.</b> Here we <b>maximize</b> value (R&N): a worse move has ΔE &lt; 0 → e<sup>ΔE/T</sup>. Most physics and optimization books <b>minimize</b> energy or cost: a worse move has ΔE &gt; 0 → e<sup>−ΔE/T</sup>. Either way the exponent is negative and the probability is in (0, 1). Our TSP demo uses the cost form.</p>
+
 <p class="small">High T: explore. Low T: exploit. If T decreases slowly enough, SA reaches the global optimum with probability → 1 (in theory — "slowly enough" can be very slow).</p>
 
 Note:
-⏱ 0:45–0:48.
+⏱ 0:45–0:47.
 
 ---
 
-## SA on the traveling salesman
+## The intuition behind e<sup>−Δ/T</sup>
 
-<div class="w" data-widget="satsp" data-n="40"></div>
+<p class="small">Δ = how much <b>worse</b> the move is (Δ &gt; 0). <span class="fragment">① −Δ/T ≤ 0, so 0 &lt; P ≤ 1.</span> <span class="fragment">② Bigger Δ → smaller P (left).</span> <span class="fragment">③ Higher T → bigger P (right).</span></p>
+
+<div class="w" data-widget="accept" data-h="300"></div>
 
 Note:
-⏱ 0:48–0:55. Press Run. Move = reverse a random segment (2-opt). The tour length (blue) fluctuates while hot, then settles; the dashed red curve is the temperature. Then switch to "Hill climbing (T = 0)" and Run: it converges faster but usually to a longer tour (crossing edges may remain). Same cities via the same seed; "New cities" changes them.
+⏱ 0:47–0:52. Your slides "Analyzing the Metropolis criterion". Reveal the three statements one at a time and show each on the widget:
+① Move both sliders: the exponent shown in the caption is never positive, so P never exceeds 1 (Δ = 0 → P = 1: a move that does not hurt is always accepted).
+② Left plot, T fixed: slide Δ from 0 to 10 — P decays exponentially. "A small step back is OK, a disaster almost never."
+③ Right plot, Δ fixed: slide T up — P grows towards 1. At T = 10 almost everything is accepted (random walk); at T = 0.1 almost nothing (hill climbing).
+"Try this worse move 100 times" turns P into frequencies: green dots = accepted. With Δ = 2: T = 2 → about 37 of 100; T = 0.5 → about 2.
+Ask: "So what should T do during the run?" → start hot (explore), end cold (exploit) — that's the cooling schedule.
+
+---
+
+## The cooling schedule
+
+<div class="cols">
+<div class="small">
+
+- **T₀**: hot enough that ≈ 80% of worse moves are accepted at first.
+- **L(k)**: moves tried at each temperature (e.g. a few × n).
+- **How T decreases**:
+  - geometric: T<sub>k+1</sub> = α·T<sub>k</sub>, α ∈ [0.8, 0.99] (most used)
+  - linear: T<sub>k</sub> = T₀ − k·ΔT
+  - logarithmic: T<sub>k</sub> = c / log(1 + k) (optimal in theory, far too slow)
+- **Stop**: T &lt; T<sub>min</sub>, or "frozen" (nothing accepted for a few levels).
+
+</div>
+<div class="card">
+<h4>Too fast vs too slow</h4>
+<p>Cool too fast (small α, small L) → <b>quenching</b>: frozen in a local optimum.</p>
+<p>Cool too slowly → good answer, but wasted time.</p>
+<p class="muted">(T₀, α, L, stop rule) = the <b>cooling schedule</b> (your slides: "Control of the annealing process").</p>
+</div>
+</div>
+
+Note:
+⏱ 0:52–0:54. Physical analogy: quench (drop red-hot steel into water) → brittle, disordered; anneal (cool slowly) → ordered crystal = low energy. Total work ≈ (number of levels) × L. With geometric cooling the number of levels is log(T_min/T₀) / log α: α = 0.95 from 300 down to 0.5 → about 125 levels.
+
+---
+
+## SA lab: the complete process on a TSP
+
+<div class="w" data-widget="salab" data-n="60" data-h="330"></div>
+
+Note:
+⏱ 0:54–0:58 (or longer as a lab). Left: the current tour (move = reverse a random segment, 2-opt). Right, three plots per temperature level k: tour length (current and best), the temperature T(k), and the % of worse moves accepted at that level.
+Script: (1) "Auto T₀" picks T₀ so ≈ 80% of worse moves are accepted at the start. Run. Point out the three phases: hot (≈ 80–100% accepted, length barely improves — random walk), transition (rate falls, length drops fast — the interesting phase), frozen (≈ 0%, it is hill climbing).
+(2) Restart with the same cities and start tour, and change ONE knob at a time: α = 0.80 (quenching: fast, worse tour); α = 0.99 (slow, usually better); L = 10 vs 500; T₀ = 5 (too cold: the orange curve starts near 0 → the same as hill climbing). (3) "T = 0 (hill climbing)" as baseline. (4) Linear schedule: same number of levels, but it spends longer hot.
+"Restart" keeps cities and start tour so only the schedule changes; "New start tour" / "New cities" re-randomize.
 
 ---
 
@@ -217,8 +329,17 @@ Note:
 <p class="explain">No worse move is ever accepted.</p>
 </div>
 
+--
+
+<!-- .slide: class="checkpoint" -->
+<div class="quiz grid2" data-answer="3">
+<p class="q">In your SA run the "% of worse moves accepted" is ≈ 0% from the very first level, and the result is as bad as hill climbing. What do you change?</p>
+<ol><li>Lower T₀</li><li>Use a smaller α</li><li>Raise T₀ (start hotter)</li><li>Use fewer moves per level L</li></ol>
+<p class="explain">It started already frozen. Pick T₀ so that most worse moves are accepted at first (≈ 80%).</p>
+</div>
+
 Note:
-⏱ 0:55–1:00.
+⏱ 0:58–1:03.
 
 ---
 
@@ -255,7 +376,94 @@ Note:
 </div>
 
 Note:
-⏱ 1:02–1:06. From your "Genetic Algorithms" slides (based on arpitbhayani.me's genetic knapsack).
+⏱ 1:05–1:07. From your "Genetic Algorithms" slides (based on arpitbhayani.me's genetic knapsack). Your slide "Requirements": a GA needs exactly two problem-specific things — a genetic REPRESENTATION and a FITNESS function. Everything else is generic. The next slides are about those two.
+
+---
+
+## A GA works on an *encoding* of the problem
+
+<svg viewBox="0 0 1000 200" style="width:100%;max-height:190px">
+<rect x="10" y="20" width="360" height="150" rx="14" style="fill:var(--ok-soft);stroke:var(--ok);stroke-width:2"/>
+<text x="190" y="52" text-anchor="middle" font-size="22" font-weight="700">Problem space (phenotype)</text>
+<text x="190" y="92" text-anchor="middle" font-size="20">a packed knapsack: A and C</text>
+<text x="190" y="122" text-anchor="middle" font-size="20">8 kg · $12</text>
+<text x="190" y="155" text-anchor="middle" font-size="17" style="fill:var(--ok)">fitness is computed HERE</text>
+<rect x="630" y="20" width="360" height="150" rx="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="810" y="52" text-anchor="middle" font-size="22" font-weight="700">Chromosome space (genotype)</text>
+<text x="810" y="105" text-anchor="middle" font-size="38" class="mono" font-weight="700">1 0 1 0</text>
+<text x="810" y="155" text-anchor="middle" font-size="17" style="fill:var(--accent)">selection · crossover · mutation act HERE</text>
+<path d="M380 75 L620 75" style="stroke:var(--ink);stroke-width:3" marker-end="url(#ar)"/>
+<path d="M620 120 L380 120" style="stroke:var(--ink);stroke-width:3" marker-end="url(#ar)"/>
+<text x="500" y="65" text-anchor="middle" font-size="19">encode</text>
+<text x="500" y="145" text-anchor="middle" font-size="19">decode</text>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--ink)"/></marker></defs>
+</svg>
+
+<table class="tight small">
+<tr><th>Problem</th><th>Chromosome</th><th>Example</th></tr>
+<tr class="fragment"><td>Knapsack, n items</td><td>n bits (item in / out)</td><td class="mono">1010 = take A and C</td></tr>
+<tr class="fragment"><td>Maximize f(x), x ∈ {0,…,31}</td><td>x in binary, 5 bits</td><td class="mono">01111 = 15</td></tr>
+<tr class="fragment"><td>TSP</td><td>permutation of the cities</td><td class="mono">C A F B E D</td></tr>
+<tr class="fragment"><td>N-queens</td><td>row of the queen in each column</td><td class="mono">2 4 1 3</td></tr>
+</table>
+
+Note:
+⏱ 1:07–1:10. The single most important idea of GAs, and the one students miss: the GA NEVER sees the knapsack. It shuffles strings. Biology words (your "Key terms" slide): genotype = chromosome, phenotype = the individual it produces; locus = position, allele = value at that position.
+Two consequences: (1) the operators must keep chromosomes VALID (bit flips are fine for knapsack; for TSP they are not — next slide); (2) the encoding decides which solutions are "neighbors" for the GA. A good encoding makes children of good parents likely to be good ("building blocks").
+
+---
+
+## Encoding: play with it
+
+<div class="w" data-widget="gaencode" data-h="270"></div>
+
+Note:
+⏱ 1:10–1:14. Three tabs.
+Knapsack (your 4-item example: A 7 kg $5, B 2 kg $4, C 1 kg $7, D 9 kg $2, W = 15): click bits; the phenotype (which items, weight bar) changes. Right: the fitness of ALL 16 chromosomes — this is the landscape the GA searches; it is defined over the encoding. Find the best (1110 → 16).
+Number → binary (classic Goldberg-style example): f(x) = 31x − x², optimum at 15 and 16. Click 01111 and 10000: equally good, but they share NO bit — the "Hamming cliff". Mutation of one bit can never move from 15 to 16. Gray code would fix it. The encoding changes the difficulty!
+TSP → permutation: press "Single-point (bit style)": the child repeats cities and misses others → invalid. Order crossover (OX) and swap mutation keep valid tours. Message: choose the encoding first, then operators that respect it.
+
+---
+
+## The fitness function: the GA's only eyes
+
+<div class="cols">
+<div>
+
+- A function **chromosome → number**. Higher = better; the GA maximizes it.
+- Computed on the **decoded** solution; always **problem dependent**.
+- The **only** information the GA gets: selection compares fitness values, nothing else.
+- Evaluated P · G times → keep it **cheap**: O(P · G · F).
+
+</div>
+<div class="card">
+<h4>Design decisions</h4>
+<p><b>Minimizing a cost?</b> fitness = C − cost, or 1 / (1 + cost).</p>
+<p><b>Constraints</b> (overweight knapsack):<br>• death penalty: fitness 0 (your example)<br>• penalty: value − λ · excess<br>• repair: drop items until it fits</p>
+<p class="muted">Roulette needs fitness ≥ 0; tournament only compares.</p>
+</div>
+</div>
+
+Note:
+⏱ 1:14–1:16. Your slides "Requirements" and "A fitness function": defined over the genetic representation, measures the QUALITY of the represented solution, always problem dependent. Analogy: the fitness is the "environment" that decides who survives; if it rewards the wrong thing, evolution optimizes the wrong thing (students' classic bug: maximizing value without checking weight → the GA packs everything).
+
+--
+
+<!-- .slide: class="checkpoint" -->
+<div class="quiz grid2" data-answer="1">
+<p class="q">With the "death penalty", 1111 (19 kg, just 4 kg over) and 0000 (empty) both get fitness 0. Why can that hurt the GA?</p>
+<ol><li>Selection cannot tell "almost good" from "useless": a flat landscape gives no direction</li><li>Crossover stops working</li><li>The GA becomes exponential</li><li>It cannot hurt: infeasible is infeasible</li></ol>
+<p class="explain">If most random chromosomes are overweight, almost everyone has fitness 0 and selection is random. A penalty (value − λ·excess) or a repair step keeps the information.</p>
+</div>
+
+---
+
+## One generation by hand
+
+<div class="w" data-widget="gastep"></div>
+
+Note:
+⏱ 1:16–1:19. Exactly your slides 41–47 (initial population, fitness, tournament, crossover, mutation, reproduction) as one animation. Use Next. At the end: best 12 → 16, average 5.7 → 8.8. Emphasize the last caption: only the encoding (decode) and the fitness function know about the knapsack; selection/crossover/mutation are the same code for any problem with bit-string chromosomes.
 
 ---
 
@@ -264,7 +472,8 @@ Note:
 <div class="w" data-widget="ga"></div>
 
 Note:
-⏱ 1:06–1:15. "Next generation" a few times, then Run. Each row is a chromosome (sorted by fitness). Experiments: mutation 0 → premature convergence (all rows become identical); mutation 0.2 → random search; crossover 0 → only mutation. Optimum shown as the dashed green line (computed by brute force over 2¹² subsets).
+⏱ 1:19–1:22. "Next generation" a few times, then Run. Each row is a chromosome (sorted by fitness). Experiments: mutation 0 → premature convergence (all rows become identical); mutation 0.2 → random search; crossover 0 → only mutation. Optimum shown as the dashed green line (computed by brute force over 2¹² subsets).
+Fitness experiment (second toolbar): set "initial P(bit = 1)" to 0.6 → most random chromosomes are overweight. With "0 if overweight" the population starts almost all red with fitness 0 and selection is blind; switch to "value − 3·excess" and New population: it finds feasible, good knapsacks much faster. Same GA, different fitness function.
 
 ---
 
@@ -282,7 +491,7 @@ Note:
 </div>
 
 Note:
-⏱ 1:15–1:27. Run: thick orange edges = strong pheromone; it converges to a good tour. Raise evaporation ρ: more exploration, slower convergence; very low ρ: early stagnation. Positive feedback is the key mechanism (your slides: real ants and the double-bridge experiment).
+⏱ 1:22–1:28 (shorten if SA/GA ran long). Run: thick orange edges = strong pheromone; it converges to a good tour. Raise evaporation ρ: more exploration, slower convergence; very low ρ: early stagnation. Positive feedback is the key mechanism (your slides: real ants and the double-bridge experiment).
 
 ---
 

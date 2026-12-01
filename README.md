@@ -192,7 +192,11 @@ Requieren cargar también `assets/js/widgets-search.js` (ya incluido en las sesi
 | `puzzle8` | IDA* en el 8-puzzle con h₁ / h₂ | `data-preset="easy\|medium\|hard"` |
 | `landscape` | Hill climbing, reinicios aleatorios y recocido simulado | `data-mode="hill\|restart\|sa"` |
 | `satsp` | Recocido simulado en el TSP (2-opt), en vivo | `data-n` |
-| `ga` | Algoritmo genético para la mochila (W = 15) | — |
+| `accept` | Intuición de P = e^(−Δ/T): P vs Δ y P vs T, con "probar 100 veces" | — |
+| `salab` | Laboratorio de recocido completo en el TSP: T₀ (auto), α, L, geométrico/lineal/T = 0; gráficas de costo, T(k) y % de aceptación | `data-n` |
+| `ga` | Algoritmo genético para la mochila (W = 15); fitness "0 si excede" o "valor − 3·exceso"; densidad inicial | — |
+| `gaencode` | Codificación genotipo ↔ fenotipo: mochila (bits), número en binario (Hamming cliff), TSP (permutación, cruce inválido vs OX) | `data-tab="knap\|num\|tsp"` |
+| `gastep` | Una generación a mano (ejemplo de 4 artículos): evaluar, elitismo, torneo, cruce, mutación | — |
 | `aco` | Colonia de hormigas en el TSP con feromona visible | `data-n` |
 
 Widget adicional de la sesión 5.1: `river` (lobo, cabra y col) con `data-mode="play"` (solo el juego) o `data-mode="space"` (el juego junto al grafo de los 10 estados legales, con tu camino y una solución más corta) y `puzzle15` (15-puzzle jugable: varias metas, inicio aleatorio resoluble y el reto imposible de Sam Loyd) y `nqmasks` (N-reinas paso a paso: tablero junto a las máscaras columns, down-right, down-left y free; `data-n="4|5|6"`).
