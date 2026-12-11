@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 1.1 · Algorithms and design techniques · TC2038</title>
+<meta name="description" content="Pre-reading 1.1 · Algorithms and design techniques">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 1 · Session 1 · Pre-reading</span>
+<h1>What is an algorithm, and how do we design one?</h1>
+<p class="meta">≈ 12 min · before the session · slides: <a href="../../decks/1-1-algorithms.html">1.1 Algorithms</a>, <a href="../../decks/1-2-design-techniques.html">1.2 Design techniques</a></p>
+
+<h2>Why it matters</h2>
+<p>A delivery robot must visit 20 points and come back. Your first idea, "always go to the closest point not yet visited", sounds right and works on most maps. On some maps it is terrible. In this course you will learn to tell an idea that <em>usually</em> works from an algorithm that <em>always</em> works, and to say how long it takes.</p>
+
+<h2>The idea in five minutes</h2>
+<p>A <b>problem</b> is a general question (sort a list, find a shortest tour). An <b>instance</b> is one concrete input (these 20 points). An <b>algorithm</b> is a finite sequence of precise steps that solves <em>every</em> instance of the problem. Two questions follow us all semester:</p>
+<ul>
+<li><b>Is it correct?</b> To show that a strategy is wrong, one <b>counterexample</b> is enough: an instance where it gives a wrong or worse answer. To show it is right, you need a proof, usually by induction.</li>
+<li><b>Is it efficient?</b> We count steps as a function of the input size n and compare growth rates: n log n beats n², which beats 2ⁿ by far.</li>
+</ul>
+<div class="card key"><b>Example.</b> Cities on a line at positions 0, −1, 1, −3, 3, −11, 11. Nearest neighbor from 0 zig-zags: 0 → −1 → 1 → 3 → −3 → −11 → 11 → 0, length 52. Sweeping to one end and coming back costs only 44 (2 × 11 + 2 × 11). So nearest neighbor is a <em>heuristic</em>, not an algorithm for the optimal tour.</div>
+<p>Exhaustive search (try every tour) is always correct, but there are (n − 1)!/2 tours: with 20 cities that is about 6·10¹⁶. Most of this course is about the space between "correct but hopelessly slow" and "fast but sometimes wrong". The <b>design techniques</b> are the main tools for that space:</p>
+<table>
+<tr><th>Technique</th><th>Idea in one line</th><th>Classic example</th></tr>
+<tr><td>Brute force</td><td>Try every candidate</td><td>Exhaustive TSP</td></tr>
+<tr><td>Divide and conquer</td><td>Split, solve the parts recursively, combine</td><td>Merge sort</td></tr>
+<tr><td>Greedy</td><td>Take the best-looking choice and never undo it</td><td>Huffman codes</td></tr>
+<tr><td>Dynamic programming</td><td>Solve each overlapping subproblem once and store it</td><td>Fibonacci, change making</td></tr>
+<tr><td>Backtracking</td><td>Build a solution step by step; abandon dead ends early</td><td>8 queens</td></tr>
+<tr><td>Branch and bound</td><td>Backtracking plus a bound that prunes non-promising branches</td><td>0/1 knapsack</td></tr>
+</table>
+
+<h2>Self-check</h2>
+<details><summary>1. "Sort these 5 numbers: 4, 1, 3" — is that a problem or an instance?</summary>An instance (one concrete input) of the sorting problem.</details>
+<details><summary>2. Movie scheduling: pick the largest set of non-overlapping movies. Why is "always pick the shortest movie" wrong?</summary>Counterexample: a short movie that overlaps two long movies that do not overlap each other. Shortest-first takes 1 movie; the optimum is 2. (The correct greedy rule is "earliest finishing time".)</details>
+<details><summary>3. How many different tours does exhaustive search check for 10 cities?</summary>(10 − 1)!/2 = 181 440 (fixing the start and ignoring direction).</details>
+
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Skiena, <i>The Algorithm Design Manual</i>, 3rd ed. (2020), ch. 1 — the robot tour and movie scheduling examples, and how to find counterexamples.</li>
+<li>Cormen, Leiserson, Rivest &amp; Stein, <i>Introduction to Algorithms</i>, 4th ed. (2022), ch. 1–2.</li>
+<li>Levitin, <i>Introduction to the Design and Analysis of Algorithms</i>, 3rd ed. (2012), ch. 1 and 3 (brute force and exhaustive search).</li>
+</ul>
+</div>
+</body>
+</html>

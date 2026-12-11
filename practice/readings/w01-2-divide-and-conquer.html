@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 1.2 · Divide and conquer · TC2038</title>
+<meta name="description" content="Pre-reading 1.2 · Divide and conquer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 1 · Session 2 · Pre-reading</span>
+<h1>Divide and conquer, and the master theorem</h1>
+<p class="meta">≈ 12 min · before the session · slides: <a href="../../decks/1-3-divide-and-conquer.html">1.3 Divide and conquer</a></p>
+
+<h2>Why it matters</h2>
+<p>Sorting a million numbers by comparing every pair takes about 5·10¹¹ comparisons. Merge sort needs about 2·10⁷. The difference comes from one idea: split the problem, solve the halves, and combine the answers cheaply.</p>
+
+<h2>The idea in five minutes</h2>
+<p>Every divide-and-conquer algorithm has three steps:</p>
+<ol>
+<li><b>Divide</b> the instance into a smaller instances of size n/b.</li>
+<li><b>Conquer</b> each one recursively (small instances are solved directly).</li>
+<li><b>Combine</b> their answers, with cost f(n).</li>
+</ol>
+<p>Its running time is a <b>recurrence</b>: T(n) = a·T(n/b) + f(n). When f(n) = Θ(nᵈ), the <b>master theorem</b> solves it by comparing a with bᵈ:</p>
+<table>
+<tr><th>Case</th><th>Result</th><th>Example</th></tr>
+<tr><td>a &lt; bᵈ (the combine step dominates)</td><td>Θ(nᵈ)</td><td>T(n) = 3T(n/4) + n → Θ(n)</td></tr>
+<tr><td>a = bᵈ (balanced: same work per level)</td><td>Θ(nᵈ log n)</td><td>Merge sort: 2T(n/2) + n → Θ(n log n)</td></tr>
+<tr><td>a &gt; bᵈ (the leaves dominate)</td><td>Θ(n<sup>log_b a</sup>)</td><td>8T(n/2) + n² → Θ(n³)</td></tr>
+</table>
+<p><b>Binary search</b> has a = 1, b = 2, d = 0 (one comparison per step): a = bᵈ, so Θ(log n). <b>Merge sort</b> splits in two, sorts each half and merges in linear time.</p>
+<div class="card key"><b>The merge step does more than sort.</b> When the next element of the right half is smaller than the next one of the left half, it is also smaller than <em>every</em> element still waiting on the left. Counting those elements while merging counts the <b>inversions</b> of the array in O(n log n). That is Part A of this week's activity.</div>
+
+<h2>Self-check</h2>
+<details><summary>1. Solve T(n) = 4T(n/2) + n.</summary>a = 4 &gt; 2¹ = bᵈ: Θ(n<sup>log₂4</sup>) = Θ(n²).</details>
+<details><summary>2. How many probes does binary search need, at most, on 1 000 000 sorted numbers?</summary>⌊log₂ 10⁶⌋ + 1 = 20.</details>
+<details><summary>3. Merge ⟨2, 5, 9⟩ with ⟨3, 4, 10⟩. How many inversions are counted?</summary>Taking 3 adds 2 (5 and 9 wait), taking 4 adds 2, taking 10 adds 0: total 4.</details>
+
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Cormen et al., 4th ed., §2.3 (merge sort) and ch. 4 (recurrences, master method).</li>
+<li>Kleinberg &amp; Tardos, <i>Algorithm Design</i> (2005), §5.1–5.3 — §5.3 is exactly "counting inversions".</li>
+<li>Levitin, 3rd ed., ch. 5 (divide-and-conquer) and Appendix B (recurrences).</li>
+</ul>
+<p class="meta">Topic practice for this session: <a href="../topic-exams/p01-divide-and-conquer.pdf">P01 · Divide and conquer &amp; recurrences (PDF)</a>.</p>
+</div>
+</body>
+</html>

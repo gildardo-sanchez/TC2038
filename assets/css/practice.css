@@ -1,0 +1,35 @@
+/* TC2038 · practice pages (pre-readings, weekly activities, challenges).
+   Uses the color tokens of course.css (light and dark). */
+body.practice { font-family: var(--font); color: var(--ink); background: var(--bg); margin: 0; line-height: 1.6; font-size: 17px; }
+.practice .wrap { max-width: 800px; margin: 0 auto; padding: 32px 16px 80px; }
+.practice nav.top { display: flex; justify-content: space-between; align-items: center; gap: 1em; font-size: 0.9rem; margin-bottom: 2em; flex-wrap: wrap; }
+.practice nav.top a { color: var(--accent); text-decoration: none; }
+.practice nav.top button { font: inherit; font-size: 0.85rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+.practice .kicker { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.practice h1 { font-size: 2rem; letter-spacing: -0.02em; line-height: 1.2; margin: 0.2em 0 0.3em; }
+.practice h2 { font-size: 1.3rem; margin: 2em 0 0.5em; padding-top: 0.6em; border-top: 1px solid var(--line); }
+.practice h3 { font-size: 1.05rem; margin: 1.5em 0 0.4em; }
+.practice .meta { color: var(--muted); font-size: 0.95rem; }
+.practice a { color: var(--accent); }
+.practice code, .practice kbd { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); border-radius: 4px; padding: 1px 5px; }
+.practice pre { font-family: var(--mono); font-size: 0.85rem; background: var(--code-bg); border-radius: 10px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; }
+.practice pre code { background: none; padding: 0; }
+.practice table { border-collapse: collapse; width: 100%; font-size: 0.95rem; margin: 1em 0; display: block; overflow-x: auto; }
+.practice th, .practice td { border-bottom: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+.practice th { color: var(--muted); font-weight: 600; }
+.practice .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin: 1em 0; }
+.practice .card.key { border-left: 4px solid var(--accent); }
+.practice .card.warn { border-left: 4px solid var(--hot); }
+.practice details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; margin: 0.6em 0; }
+.practice details summary { cursor: pointer; font-weight: 600; }
+.practice details[open] summary { margin-bottom: 0.4em; }
+.practice ul.refs li { margin: 0.35em 0; }
+.practice .tag { display: inline-block; font-family: var(--mono); font-size: 0.75rem; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; color: var(--muted); margin-right: 4px; }
+.practice .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.practice .pill-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.practice .pill-list a { display: block; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.practice .pill-list a:hover { border-color: var(--accent); }
+.practice .pill-list .t { font-weight: 700; }
+.practice .pill-list .d { display: block; color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 640px) { .practice .grid2 { grid-template-columns: 1fr; } .practice h1 { font-size: 1.6rem; } }
+@media print { .practice nav.top { display: none; } .practice details { break-inside: avoid; } .practice details > * { display: block; } }

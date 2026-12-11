@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 2.2 · Backtracking · TC2038</title>
+<meta name="description" content="Pre-reading 2.2 · Backtracking">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 2 · Session 2 · Pre-reading</span>
+<h1>Backtracking: build, check, undo</h1>
+<p class="meta">≈ 10 min · before the session · slides: <a href="../../decks/1-2-design-techniques.html">1.2 Design techniques</a> (backtracking and 8 queens)</p>
+
+<h2>Why it matters</h2>
+<p>Place 8 queens on a chessboard so that none attacks another. Trying every way to put 8 queens on 64 squares means about 4.4·10⁹ boards. Backtracking finds all 92 solutions after placing a queen only 2 056 times.</p>
+
+<h2>The idea in five minutes</h2>
+<p>Build a solution one component at a time (one queen per row). After each step, check the constraints on the <b>partial</b> solution. If it can no longer be completed, undo the last choice and try the next option: that is the "backtrack". The search follows a <b>state-space tree</b> depth-first; pruning cuts whole subtrees.</p>
+<pre><code>place(row):
+    if row == n: record a solution; return
+    for col in 0 .. n-1:
+        if square (row, col) is not attacked:
+            put a queen at (row, col)
+            place(row + 1)
+            remove the queen        // backtrack
+</code></pre>
+<p>"Not attacked" can be checked in O(1) with three boolean arrays: columns, diagonals (row + col) and anti-diagonals (row − col + n − 1).</p>
+<div class="card key"><b>4 queens.</b> Row 1, column 1 leads to dead ends twice; the search backtracks to row 1 and tries column 2, which gives the first solution (2, 4, 1, 3) after 8 placements. The full search makes 16 placements and finds 2 solutions, mirror images of each other.</div>
+<p>Backtracking is still exponential in the worst case. It shines when constraints can be checked early. Later in the course (Unit 5) we add bitmasks, ordering heuristics and stronger pruning.</p>
+
+<h2>Self-check</h2>
+<details><summary>1. What is a "partial solution" in n-queens, and when is it a dead end?</summary>The queens placed in the first k rows. It is a dead end when no square of row k + 1 is free.</details>
+<details><summary>2. Subset sum with {3, 5, 6, 7} and target 15: which pruning rule is useful besides "sum &gt; target"?</summary>"Current sum + all remaining elements &lt; target": the branch can never reach the target.</details>
+<details><summary>3. How do backtracking and branch and bound differ?</summary>Branch and bound adds a numeric bound on the best value a branch can reach and prunes branches that cannot beat the best solution found so far (for optimization problems).</details>
+
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Levitin, 3rd ed., §12.1 (backtracking: n-queens, Hamiltonian circuit, subset sum).</li>
+<li>Skiena, 3rd ed., ch. 9 (combinatorial search and backtracking).</li>
+<li>Laaksonen, <i>Competitive Programmer's Handbook</i>, chapter on complete search.</li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p04-backtracking.pdf">P04 · Backtracking (PDF)</a>.</p>
+</div>
+</body>
+</html>
