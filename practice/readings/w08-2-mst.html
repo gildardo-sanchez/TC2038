@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 8.2 · Minimum spanning trees: Prim and Kruskal · TC2038</title>
+<meta name="description" content="Pre-reading 8.2 · Minimum spanning trees: Prim and Kruskal">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 8 · Session 2 · Pre-reading</span>
+<h1>Minimum spanning trees: Prim and Kruskal</h1>
+<p class="meta">≈ 12 min · before the session · slides: <a href="../../decks/3-4-mst.html">3.4 MST</a></p>
+<h2>Why it matters</h2>
+<p>Connecting n sites with cable, roads or pipes at minimum total cost is the minimum spanning tree problem. Two greedy algorithms solve it exactly in O(m log n).</p>
+<h2>The idea in five minutes</h2>
+<p><b>Cut property:</b> for any cut (S, V − S), the lightest edge crossing it belongs to some MST. Both algorithms are greedy applications of it.</p>
+<ul><li><b>Prim</b> grows one tree from a start vertex: repeatedly add the cheapest edge leaving the tree (a priority queue keyed by the cheapest connection of each outside vertex).</li>
+<li><b>Kruskal</b> sorts all edges and adds each one unless it closes a cycle; <b>union–find</b> answers "same component?" in almost O(1) with path compression and union by size.</li></ul>
+<p><b>Cycle property:</b> the heaviest edge of a cycle (if unique) is in no MST.</p>
+<div class="card key"><b>Example.</b> Edges AB 7, AD 5, BC 8, BD 9, BE 7, CE 5, DE 15, DF 6, EF 8. Kruskal takes AD, CE, DF, AB, BE (total 30) and rejects BC, EF, BD, DE.</div>
+<h2>Self-check</h2>
+<details><summary>1. Is the MST unique if all weights are different?</summary>Yes.</details>
+<details><summary>2. Which is better for a dense graph with n = 10⁴ and m ≈ n²/2?</summary>Prim with an array (O(n²)) avoids sorting 5·10⁷ edges.</details>
+<details><summary>3. What does union–find do with path compression?</summary>Every node on the path to the root is linked directly to the root, so later finds are almost O(1).</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Cormen, Leiserson, Rivest &amp; Stein, <i>Introduction to Algorithms</i>, 4th ed. (2022), ch. 21 (minimum spanning trees) and ch. 19 (disjoint sets).</li>
+<li>Levitin, <i>Introduction to the Design and Analysis of Algorithms</i>, 3rd ed. (2012), §9.1–9.2.</li>
+<li><a href="https://cp-algorithms.com/graph/mst_kruskal_with_dsu.html">cp-algorithms: Kruskal with DSU</a></li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p15-mst.pdf">P15 · Minimum spanning trees (PDF)</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 13.2 · Convex hulls · TC2038</title>
+<meta name="description" content="Pre-reading 13.2 · Convex hulls">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 13 · Session 2 · Pre-reading</span>
+<h1>Convex hulls</h1>
+<p class="meta">≈ 15 min · before the session · slides: <a href="../../decks/4-3-convex-hulls.html">4.3 Convex hulls</a></p>
+<h2>Why it matters</h2>
+<p>The convex hull is the shape of a rubber band around a set of points. It is the first step of collision detection, of the farthest-pair problem and of many statistical tools.</p>
+<h2>The idea in five minutes</h2>
+<ul><li><b>Jarvis march (gift wrapping):</b> from the lowest point, repeatedly pick the point that makes every other point lie to the left. O(nh) for h hull vertices: great when h is small.</li>
+<li><b>Graham scan:</b> sort by angle around the lowest point (with orient, no trigonometry), then scan with a stack, popping while the last two points and the new one do not turn left. O(n log n).</li>
+<li><b>Monotone chain (Andrew):</b> sort by x, build the lower and upper hulls with the same stack rule.</li></ul>
+<p>Lower bound: sorting reduces to the hull (put xᵢ on the parabola y = x²), so comparison-based hull algorithms need Ω(n log n) in the worst case. In 3-D, Euler's formula V − E + F = 2 gives E ≤ 3V − 6 and F ≤ 2V − 4.</p>
+<div class="card key"><b>The lab</b> of Week 13 implements Graham and Jarvis, compares them with CGAL and measures how h changes the running time on squares, disks and parabolas.</div>
+<h2>Self-check</h2>
+<details><summary>1. Which algorithm is better for 10⁶ random points in a square?</summary>Both are fast: for random points in a square the expected h is O(log n), so Jarvis is O(n log n) too. Graham (or monotone chain) is O(n log n) for every input, so it is the safe choice.</details>
+<details><summary>2. Why pop when orient ≤ 0 (not &lt; 0)?</summary>To drop collinear points in the middle of a hull edge.</details>
+<details><summary>3. Points on a circle: cost of Jarvis march?</summary>h = n: Θ(n²).</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>de Berg, Cheong, van Kreveld &amp; Overmars, <i>Computational Geometry: Algorithms and Applications</i>, 3rd ed. (2008), ch. 1 (convex hull) and ch. 11.</li>
+<li>Cormen, Leiserson, Rivest &amp; Stein, <i>Introduction to Algorithms</i>, 4th ed. (2022), §33.3 (Graham scan, Jarvis march).</li>
+<li><a href="https://cp-algorithms.com/geometry/convex-hull.html">cp-algorithms: convex hull (monotone chain)</a></li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p23-convex-hulls-duality.pdf">P23 · Convex hulls and duality (PDF)</a></p>
+</div>
+</body>
+</html>

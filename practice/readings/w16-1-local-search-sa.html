@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 16.1 · Local search and simulated annealing · TC2038</title>
+<meta name="description" content="Pre-reading 16.1 · Local search and simulated annealing">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 16 · Session 1 · Pre-reading</span>
+<h1>Local search and simulated annealing</h1>
+<p class="meta">≈ 15 min · before the session · slides: <a href="../../decks/5-4-local-search.html">5.4 Local search</a></p>
+<h2>Why it matters</h2>
+<p>For huge search spaces (TSP with 100 cities has about 10¹⁵⁵ tours) we give up guarantees: keep one complete candidate solution and improve it. The challenge is not getting stuck on a local optimum.</p>
+<h2>The idea in five minutes</h2>
+<p><b>Hill climbing</b> moves to a better neighbour until none exists. Traps: local maxima, plateaus, ridges. Fixes: sideways moves, random restarts.</p>
+<p><b>Simulated annealing</b> accepts a worse neighbour with probability e^(−Δ/T), where Δ &gt; 0 is how much worse it is (cost form) and T is the temperature. The exponent is negative, so the probability is between 0 and 1; a bigger worsening gives a smaller probability; a higher temperature gives a larger one.</p>
+<p>The <b>cooling schedule</b>: initial temperature T₀ (about 80% of worse moves accepted at first), L moves per temperature, how T decreases (geometric T ← αT with α in [0.8, 0.99]) and a stopping rule (T &lt; T_min or no move accepted for a few levels). Cooling too fast "quenches" the search into a local optimum.</p>
+<div class="card key"><b>Example.</b> Δ = 2: at T = 2 the probability is e^(−1) ≈ 0.37; at T = 0.5 it is e^(−4) ≈ 0.02.</div>
+<h2>Self-check</h2>
+<details><summary>1. If T₀ = 0, what does simulated annealing become?</summary>Stochastic hill climbing: no worse move is accepted.</details>
+<details><summary>2. Expected number of runs of hill climbing that succeeds with probability 0.2?</summary>1/0.2 = 5.</details>
+<details><summary>3. What happens with α = 0.80 instead of 0.99?</summary>Fewer temperature levels: faster, but usually a worse final solution (quenching).</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Russell &amp; Norvig, <i>Artificial Intelligence: A Modern Approach</i>, 4th ed. (2020), §4.1 (local search, simulated annealing).</li>
+<li>Kirkpatrick, Gelatt &amp; Vecchi (1983). Optimization by simulated annealing. <i>Science</i> 220(4598).</li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p28-local-search.pdf">P28 · Local search and metaheuristics (PDF)</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 16.2 · Genetic algorithms and ant colony optimization · TC2038</title>
+<meta name="description" content="Pre-reading 16.2 · Genetic algorithms and ant colony optimization">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 16 · Session 2 · Pre-reading</span>
+<h1>Genetic algorithms and ant colony optimization</h1>
+<p class="meta">≈ 15 min · before the session · slides: <a href="../../decks/5-4-local-search.html">5.4 GA and ACO</a></p>
+<h2>Why it matters</h2>
+<p>Instead of one solution, keep a population. Genetic algorithms recombine good solutions; ant colonies share what they learned through pheromone. Both are metaheuristics: general recipes you adapt to a problem.</p>
+<h2>The idea in five minutes</h2>
+<p>A <b>genetic algorithm</b> works on an <b>encoding</b> of the problem: a chromosome (a bit string for the knapsack, a permutation for the TSP). The <b>fitness function</b> is computed on the decoded solution and is the only information the GA receives. Each generation: select parents (tournament, roulette), cross them (single point, order crossover for permutations), mutate with a small probability (0.01–0.02 per bit) and keep the best (elitism). The operators must respect the encoding: a bit-string crossover of two tours produces invalid tours.</p>
+<p><b>Ant colony optimization</b> (TSP): each ant builds a tour choosing city j from i with probability proportional to τᵢⱼ^α · (1/dᵢⱼ)^β. Pheromone evaporates (τ ← (1 − ρ)τ) and each ant deposits Q/L on its tour: short tours get reinforced.</p>
+<div class="card key"><b>Fitness with constraints.</b> Knapsack: fitness = total value if the weight fits, else 0 (death penalty), or value − λ·excess (penalty). The death penalty makes overweight chromosomes indistinguishable from an empty knapsack.</div>
+<h2>Self-check</h2>
+<details><summary>1. Fitness of 1010 with items A (7 kg, $5), B (2, $4), C (1, $7), D (9, $2) and W = 15?</summary>A and C: 8 kg, $12.</details>
+<details><summary>2. Why does a GA need mutation?</summary>Without it, selection and crossover can only recombine existing bits: the population converges prematurely.</details>
+<details><summary>3. Role of evaporation in ACO?</summary>It forgets old choices, avoiding early stagnation on a mediocre tour.</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Russell &amp; Norvig, <i>Artificial Intelligence: A Modern Approach</i>, 4th ed. (2020), §4.1.4 (evolutionary algorithms).</li>
+<li>Holland, J. (1975). <i>Adaptation in Natural and Artificial Systems</i>.</li>
+<li>Dorigo, M. &amp; Stützle, T. (2004). <i>Ant Colony Optimization</i>. MIT Press.</li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p28-local-search.pdf">P28 · Local search and metaheuristics (PDF)</a></p>
+</div>
+</body>
+</html>

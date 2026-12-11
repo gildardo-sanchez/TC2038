@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 15.1 · Backtracking with bitmasks and heavy pruning · TC2038</title>
+<meta name="description" content="Pre-reading 15.1 · Backtracking with bitmasks and heavy pruning">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 15 · Session 1 · Pre-reading</span>
+<h1>Backtracking with bitmasks and heavy pruning</h1>
+<p class="meta">≈ 15 min · before the session · slides: <a href="../../decks/5-1-search-bitmasks.html">5.1 Bitmasks</a>, <a href="../../decks/5-3-pruning-mitm.html">5.3 Pruning and meet in the middle</a></p>
+<h2>Why it matters</h2>
+<p>Exponential search is unavoidable for many problems, but the constant and the base of the exponent are not. Bitmasks make each step a few machine instructions; pruning and ordering cut the tree; meet in the middle halves the exponent.</p>
+<h2>The idea in five minutes</h2>
+<p><b>Bitmasks:</b> a set of up to 64 elements is one integer. x | (1&lt;&lt;i) adds i, x &amp; ~(1&lt;&lt;i) removes it, x &amp; −x isolates the lowest set bit, and <code>for (s = x; s; s = (s − 1) &amp; x)</code> visits all submasks. In n-queens, <code>cols</code>, <code>d1</code>, <code>d2</code> mark attacked columns and diagonals; shifting the diagonal masks by one bit per row moves the attacks down.</p>
+<p><b>Pruning:</b> feasibility (constraints), bounds (cannot beat the best), ordering (most constrained first: MRV), forward checking, symmetry breaking.</p>
+<p><b>Meet in the middle:</b> for subset sum with n = 40, list the 2²⁰ sums of each half, sort one list and binary-search (or two-pointer) the other: about 2·10⁶·20 steps instead of 10¹².</p>
+<div class="card key"><b>Example.</b> x = 10110100₂: x &amp; −x = 00000100, x &amp; (x − 1) = 10110000, and x has 2⁴ = 16 submasks.</div>
+<h2>Self-check</h2>
+<details><summary>1. What does (d1 | b) &lt;&lt; 1 represent for the next row?</summary>The squares attacked along one diagonal direction, moved one column for the next row.</details>
+<details><summary>2. Why does MRV help?</summary>Choosing the variable with the fewest options exposes dead ends near the root, where pruning saves the most.</details>
+<details><summary>3. Memory of meet in the middle for n = 40?</summary>About 2²⁰ ≈ 10⁶ sums per half.</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Laaksonen, <i>Competitive Programmer's Handbook</i> (free PDF), chapters on bit manipulation and complete search (meet in the middle).</li>
+<li>Russell &amp; Norvig, <i>Artificial Intelligence: A Modern Approach</i>, 4th ed. (2020), ch. 6 (constraint satisfaction: MRV, forward checking).</li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p26-pruning-mitm.pdf">P26 · Pruning and meet in the middle (PDF)</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 9.2 · Graph coloring · TC2038</title>
+<meta name="description" content="Pre-reading 9.2 · Graph coloring">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 9 · Session 2 · Pre-reading</span>
+<h1>Graph coloring</h1>
+<p class="meta">≈ 12 min · before the session · slides: <a href="../../decks/3-5-coloring-obst.html">3.5 Graph coloring</a></p>
+<h2>Why it matters</h2>
+<p>Exam timetables, register allocation in compilers and frequency assignment are coloring problems: adjacent vertices (conflicts) must get different colors, and we want as few colors as possible.</p>
+<h2>The idea in five minutes</h2>
+<p>The <b>chromatic number</b> χ(G) is the minimum number of colors. Bounds: ω(G) ≤ χ(G) ≤ Δ(G) + 1 (largest clique, maximum degree). Deciding whether χ ≤ 3 is NP-complete; χ ≤ 2 is easy (bipartite test with BFS). The four-color theorem: every planar map needs at most 4.</p>
+<ul><li><b>Greedy:</b> color vertices in some order with the smallest free color. Fast, but the result depends on the order.</li>
+<li><b>Welsh–Powell:</b> greedy in decreasing order of degree; never more than max min(dᵢ + 1, i) colors.</li>
+<li><b>Backtracking</b> with k colors: exact, exponential in the worst case, fast in practice with good ordering.</li></ul>
+<div class="card key"><b>Example.</b> A 6-cycle A–B–C–F–E–D–A needs 2 colors, but greedy in the order A, F, B, E, … uses 3: A and F get color 1, B gets 2, and E (next to B and F) gets 3.</div>
+<h2>Self-check</h2>
+<details><summary>1. χ of a cycle with 7 vertices?</summary>3 (odd cycle).</details>
+<details><summary>2. Why can greedy coloring be far from optimal?</summary>Its choices are irrevocable; on crown graphs a bad order uses n/2 colors for a bipartite graph.</details>
+<details><summary>3. Which graphs have χ = 2?</summary>Bipartite graphs with at least one edge (no odd cycles).</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Skiena, <i>The Algorithm Design Manual</i>, 3rd ed. (2020), ch. on graph problems (vertex coloring).</li>
+<li>Levitin, <i>Introduction to the Design and Analysis of Algorithms</i>, 3rd ed. (2012), §12.1 (backtracking, m-coloring exercises).</li>
+<li>Welsh, D. &amp; Powell, M. (1967). An upper bound for the chromatic number of a graph. <i>The Computer Journal</i> 10(1).</li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p17-coloring.pdf">P17 · Graph coloring (PDF)</a></p>
+</div>
+</body>
+</html>

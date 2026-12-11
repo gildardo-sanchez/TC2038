@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5 challenges · TC2038</title>
+<meta name="description" content="Unit 5 challenges">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../practice/index.html">← Practice home</a><span><a href="../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Unit 5 · Optional challenges</span>
+<h1>Challenges: advanced search</h1>
+<p class="meta">Not graded. Problems from the <a href="https://cses.fi/problemset/">CSES Problem Set</a> (free account, automatic judge). Open the hints one at a time, only when you are stuck for a while.</p><h3 id="grid"><a href="https://cses.fi/problemset/task/1625">Grid Path Description</a> <span class="tag">backtracking + pruning</span></h3><p>Count paths of 48 moves on a 7×7 grid matching a pattern with wildcards.</p><details><summary>Hint 1</summary>Plain backtracking is far too slow: you need pruning.</details><details><summary>Hint 2</summary>If you hit a wall (or a visited cell) and can turn both left and right but not go straight, the grid splits in two: prune.</details><details><summary>Hint 3</summary>Also prune when you reach the target before using all 48 moves.</details><h3 id="mitm"><a href="https://cses.fi/problemset/task/1628">Meet in the Middle</a> <span class="tag">meet in the middle</span></h3><p>Count subsets with sum x, n ≤ 40.</p><details><summary>Hint 1</summary>Split into halves of 20 and enumerate 2²⁰ sums each.</details><details><summary>Hint 2</summary>Sort one half; for each sum of the other, count the matches with equal_range.</details><details><summary>Hint 3</summary>Two pointers over both sorted lists is faster.</details><h3 id="labyrinth"><a href="https://cses.fi/problemset/task/1193">Labyrinth</a> <span class="tag">BFS</span></h3><p>Shortest path in a grid labyrinth, with the path as a string of moves.</p><details><summary>Hint 1</summary>BFS from A, storing the move that reached each cell.</details><details><summary>Hint 2</summary>Walk back from B and reverse the moves.</details><details><summary>Hint 3</summary>The grid has up to 10⁶ cells: use arrays, not maps.</details><h3 id="berlin52">berlin52 (TSPLIB) <span class="tag">simulated annealing · GA · ACO</span></h3>
+<p>52 locations in Berlin; the optimal tour has length 7542. Get as close as you can with SA, a GA or ACO (the 5.4 widgets are a starting point). The instance is in <a href="http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/">TSPLIB</a>.</p>
+<details><summary>Hint 1</summary>2-opt moves (reverse a segment) are much better than swapping two cities.</details>
+<details><summary>Hint 2</summary>For SA, choose T₀ so that ≈ 80% of worse moves are accepted; α = 0.995 and n·100 moves per temperature are a good start.</details>
+<details><summary>Hint 3</summary>Finish with plain 2-opt hill climbing on the best tour found.</details>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 3.2 · String matching: KMP and the Z-function · TC2038</title>
+<meta name="description" content="Pre-reading 3.2 · String matching: KMP and the Z-function">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 3 · Session 2 · Pre-reading</span>
+<h1>String matching: KMP and the Z-function</h1>
+<p class="meta">≈ 15 min · before the session · slides: <a href="../../decks/2-1-kmp.html">2.1 KMP</a>, <a href="../../decks/2-2-z-function.html">2.2 Z-function</a></p>
+<h2>Why it matters</h2>
+<p>Searching a pattern of length m in a text of length n by trying every position costs up to n·m comparisons: 10¹² for a 1-million-character text and a 1000-character pattern. KMP and the Z-function do it in n + m.</p>
+<h2>The idea in five minutes</h2>
+<p>A <b>border</b> of a string is a proper prefix that is also a suffix (<code>aba</code> in <code>abacaba</code>). The <b>prefix function</b> π[i] is the length of the longest border of s[0..i]. When KMP has matched q characters and the next one fails, it does not move back in the text: it continues with q = π[q − 1], the longest prefix of the pattern that is still matched.</p>
+<p>The <b>Z-function</b> Z[i] is the length of the longest common prefix of s and s[i..]. It is computed left to right keeping the rightmost "Z-box" [l, r) that matches a prefix; inside the box, values are copied from earlier positions. To find P in T, compute Z of <code>P#T</code>: every position with Z = |P| is a match.</p>
+<p>Both run in O(n): each comparison either advances a pointer that never moves back or fails once per position.</p>
+<div class="card key"><b>Example.</b> s = <code>aabaaab</code>: π = 0 1 0 1 2 2 3. The longest border has length π[6] = 3 (<code>aab</code> is both a prefix and a suffix); the next one in the chain would be π[2] = 0, so it is the only border. Smallest period = 7 − 3 = 4.</div>
+<h2>Self-check</h2>
+<details><summary>1. π of <code>abacaba</code>?</summary>0 0 1 0 1 2 3.</details>
+<details><summary>2. Z of <code>aabxaab</code> (Z[0] unused)?</summary>1 0 0 3 1 0.</details>
+<details><summary>3. Why can the matched length q decrease only as many times as it increased?</summary>q grows by at most 1 per text character and never goes below 0: total decreases ≤ total increases ≤ n.</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Cormen, Leiserson, Rivest &amp; Stein, <i>Introduction to Algorithms</i>, 4th ed. (2022), §32.4 (KMP).</li>
+<li>Gusfield, <i>Algorithms on Strings, Trees and Sequences</i> (1997), ch. 1 (Z-algorithm) and ch. 2 (KMP).</li>
+<li><a href="https://cp-algorithms.com/string/prefix-function.html">cp-algorithms: prefix function</a></li>
+<li><a href="https://cp-algorithms.com/string/z-function.html">cp-algorithms: Z-function</a></li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p06-kmp.pdf">P06 · KMP (PDF)</a> · <a href="../topic-exams/p07-z-function.pdf">P07 · Z-function (PDF)</a></p>
+</div>
+</body>
+</html>

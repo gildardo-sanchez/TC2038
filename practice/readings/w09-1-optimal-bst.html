@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 9.1 · Optimal binary search trees · TC2038</title>
+<meta name="description" content="Pre-reading 9.1 · Optimal binary search trees">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 9 · Session 1 · Pre-reading</span>
+<h1>Optimal binary search trees</h1>
+<p class="meta">≈ 12 min · before the session · slides: <a href="../../decks/3-5-coloring-obst.html">3.5 Optimal BSTs</a></p>
+<h2>Why it matters</h2>
+<p>If some keys are searched much more often than others, a balanced tree is not the best: frequent keys should be near the root. Gilbert and Moore (1959) and Knuth (1971) showed how to build the optimal tree with dynamic programming.</p>
+<h2>The idea in five minutes</h2>
+<p>Keys k₁ &lt; … &lt; kₙ have search probabilities p₁..pₙ, and the "gaps" between keys (unsuccessful searches) have probabilities q₀..qₙ. The expected cost of a tree is Σ (depth + 1)·probability over keys and gaps.</p>
+<p>Let e[i][j] be the minimum cost of a tree with keys kᵢ..kⱼ and w[i][j] the sum of their p's and q's. Choosing kᵣ as root pushes every node one level down, so
+e[i][j] = min over r of e[i][r − 1] + e[r + 1][j] + w[i][j], with e[i][i − 1] = q_(i−1). Fill by increasing length: Θ(n³) (Knuth's observation on the roots makes it Θ(n²)).</p>
+<div class="card key"><b>CLRS example.</b> p = 0.15, 0.10, 0.05, 0.10, 0.20 and q = 0.05, 0.10, 0.05, 0.05, 0.05, 0.10: optimal expected cost 2.75 with root k₂.</div>
+<h2>Self-check</h2>
+<details><summary>1. Why is a balanced BST not always optimal?</summary>A very frequent key deep in the tree costs more than placing it at the root, even if the tree becomes unbalanced.</details>
+<details><summary>2. What is w[i][j] used for?</summary>It is the cost added when the subtree kᵢ..kⱼ goes one level down below its new root.</details>
+<details><summary>3. How many subproblems e[i][j] are there?</summary>About n²/2, each with up to n choices of root: Θ(n³).</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Cormen, Leiserson, Rivest &amp; Stein, <i>Introduction to Algorithms</i>, 4th ed. (2022), §14.5 (optimal binary search trees).</li>
+<li>Levitin, <i>Introduction to the Design and Analysis of Algorithms</i>, 3rd ed. (2012), §8.3.</li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p16-optimal-bst.pdf">P16 · Optimal BST (PDF)</a></p>
+</div>
+</body>
+</html>

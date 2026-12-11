@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 3.1 · Branch and bound: never open a branch that cannot win · TC2038</title>
+<meta name="description" content="Pre-reading 3.1 · Branch and bound: never open a branch that cannot win">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 3 · Session 1 · Pre-reading</span>
+<h1>Branch and bound: never open a branch that cannot win</h1>
+<p class="meta">≈ 12 min · before the session · slides: <a href="../../decks/1-6-branch-and-bound.html">1.6 Branch and bound</a></p>
+<h2>Why it matters</h2>
+<p>Backtracking discards partial solutions that break a constraint. For optimization problems we can discard much more: any branch whose best possible value cannot beat the best solution we already have. On the 0/1 knapsack this often prunes most of the tree.</p>
+<h2>The idea in five minutes</h2>
+<p>Each node of the state-space tree is a partial solution. Branch and bound keeps three things:</p>
+<ul><li>a <b>bound</b> at every node: an optimistic estimate of the best value reachable below it (an upper bound when maximizing);</li>
+<li>the <b>best solution found so far</b>;</li>
+<li>a rule to pick the next node to expand, usually <b>best-first</b>: the live node with the best bound.</li></ul>
+<p>A node is terminated when its bound is not better than the best so far, when it violates a constraint, or when it is complete. For the knapsack, sort items by value/weight and use <b>ub = v + (W − w)·(v/w of the next item)</b>: fill the remaining capacity as if the next item could be split.</p>
+<div class="card key"><b>Example (Levitin).</b> W = 10; items (4, $40), (7, $42), (5, $25), (3, $12). Root ub = 0 + 10·10 = 100. Taking item 1: 40 + 6·6 = 76; skipping it: 0 + 10·6 = 60. Best-first expands "take 1" first; the optimum, items 1 and 3 for $65, is found after very few nodes.</div>
+<h2>Self-check</h2>
+<details><summary>1. Why must the bound be optimistic?</summary>If it could underestimate, we might prune a branch that contains the optimum.</details>
+<details><summary>2. With W = 10 and the items above, what is ub after taking items 1 and 2?</summary>Weight 11 &gt; 10: the node is infeasible and is not expanded.</details>
+<details><summary>3. Best-first vs. depth-first in branch and bound?</summary>Best-first tends to find good solutions early, so it prunes more, but it keeps many live nodes (memory). Depth-first uses little memory.</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Levitin, <i>Introduction to the Design and Analysis of Algorithms</i>, 3rd ed. (2012), §12.2 (branch and bound: assignment, knapsack, TSP).</li>
+<li>Skiena, <i>The Algorithm Design Manual</i>, 3rd ed. (2020), ch. on combinatorial search.</li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p05-branch-and-bound.pdf">P05 · Branch and bound (PDF)</a></p>
+</div>
+</body>
+</html>

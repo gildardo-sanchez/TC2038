@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4 challenges · TC2038</title>
+<meta name="description" content="Unit 4 challenges">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../practice/index.html">← Practice home</a><span><a href="../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Unit 4 · Optional challenges</span>
+<h1>Challenges: computational geometry</h1>
+<p class="meta">Not graded. Problems from the <a href="https://cses.fi/problemset/">CSES Problem Set</a> (free account, automatic judge). Open the hints one at a time, only when you are stuck for a while.</p><h3 id="location"><a href="https://cses.fi/problemset/task/2189">Point Location Test</a> <span class="tag">orientation</span></h3><p>Is a point to the left, to the right or on a line?</p><details><summary>Hint 1</summary>Exactly orient(p, q, r).</details><details><summary>Hint 2</summary>Coordinates up to 10⁹: the products fit in 64 bits.</details><details><summary>Hint 3</summary>Never use floating point here.</details><h3 id="segments"><a href="https://cses.fi/problemset/task/2190">Line Segment Intersection</a> <span class="tag">orientation</span></h3><p>Do two segments intersect (touching counts)?</p><details><summary>Hint 1</summary>Four orientation values.</details><details><summary>Hint 2</summary>Collinear case: check the bounding boxes.</details><details><summary>Hint 3</summary>Test it on the cases of the 4.1 practice.</details><h3 id="area"><a href="https://cses.fi/problemset/task/2191">Polygon Area</a> <span class="tag">shoelace</span></h3><p>Twice the area of a simple polygon.</p><details><summary>Hint 1</summary>Shoelace formula: Σ (xᵢ yᵢ₊₁ − xᵢ₊₁ yᵢ).</details><details><summary>Hint 2</summary>Take the absolute value.</details><details><summary>Hint 3</summary>The answer is asked ×2, so it is an integer.</details><h3 id="pip"><a href="https://cses.fi/problemset/task/2192">Point in Polygon</a> <span class="tag">ray casting</span></h3><p>Inside, outside or on the boundary, for many points.</p><details><summary>Hint 1</summary>First check whether the point is on some edge (orientation + bounding box).</details><details><summary>Hint 2</summary>Then cast a horizontal ray and count crossings (careful with vertices).</details><details><summary>Hint 3</summary>O(n) per query is enough.</details><h3 id="hull"><a href="https://cses.fi/problemset/task/2195">Convex Hull</a> <span class="tag">monotone chain</span></h3><p>Print all points on the hull, including collinear ones on edges.</p><details><summary>Hint 1</summary>Monotone chain with pop while orient &lt; 0 (not ≤ 0) keeps collinear points.</details><details><summary>Hint 2</summary>Watch out for duplicate points and all-collinear inputs.</details><details><summary>Hint 3</summary>Compare with your A10 lab code.</details><h3 id="closest"><a href="https://cses.fi/problemset/task/2194">Minimum Euclidean Distance</a> <span class="tag">closest pair</span></h3><p>Squared distance of the closest pair among 2·10⁵ points.</p><details><summary>Hint 1</summary>A8.2 is exactly this.</details><details><summary>Hint 2</summary>Alternative: sweep by x keeping a set ordered by y.</details><details><summary>Hint 3</summary>Use 64-bit squared distances.</details>
+</div>
+</body>
+</html>

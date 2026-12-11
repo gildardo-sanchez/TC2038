@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 4.1 · Longest palindrome in linear time: Manacher · TC2038</title>
+<meta name="description" content="Pre-reading 4.1 · Longest palindrome in linear time: Manacher">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 4 · Session 1 · Pre-reading</span>
+<h1>Longest palindrome in linear time: Manacher</h1>
+<p class="meta">≈ 12 min · before the session · slides: <a href="../../decks/2-3-manacher.html">2.3 Manacher</a></p>
+<h2>Why it matters</h2>
+<p>Expanding around each of the 2n − 1 centers finds every palindrome, but on <code>aaaa…a</code> it costs O(n²). Manacher reuses what it already knows from a mirror image and gets O(n).</p>
+<h2>The idea in five minutes</h2>
+<p>Insert a separator between characters: <code>abba</code> → <code>#a#b#b#a#</code>. Now every palindrome has odd length and a single center. Let P[i] be the radius of the longest palindrome centered at i in the new string; the palindrome of the original string has length P[i].</p>
+<p>Keep the palindrome [l, r] that reaches farthest right, with center c. For a new center i &lt; r, its <b>mirror</b> is j = 2c − i, and P[i] starts at min(P[j], r − i). Three cases: the mirror's palindrome is strictly inside the box (copy, no comparison), it sticks out (stop at r − i), or it touches the border (expand beyond r). Each expansion moves r right, so the total work is O(n).</p>
+<div class="card key"><b>Example.</b> s = <code>abaaba</code>, t = <code>#a#b#a#a#b#a#</code>: P = 0 1 0 3 0 1 6 1 0 3 0 1 0. The maximum 6 at the middle # gives the whole string, a palindrome of length 6.</div>
+<h2>Self-check</h2>
+<details><summary>1. How many palindromic substrings does <code>aaa</code> have (counting positions)?</summary>6: a, a, a, aa, aa, aaa.</details>
+<details><summary>2. Why does the # trick help?</summary>Even palindromes become odd palindromes centered at a #, so one loop handles both.</details>
+<details><summary>3. In which case does Manacher compare characters?</summary>Only when the mirrored palindrome reaches the right border r; then it expands, moving r.</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li><a href="https://cp-algorithms.com/string/manacher.html">cp-algorithms: Manacher's algorithm</a></li>
+<li>Manacher, G. (1975). A new linear-time "on-line" algorithm for finding the smallest initial palindrome of a string. <i>Journal of the ACM</i> 22(3), 346–351.</li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p08-manacher.pdf">P08 · Manacher (PDF)</a></p>
+</div>
+</body>
+</html>

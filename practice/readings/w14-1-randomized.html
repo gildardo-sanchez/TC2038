@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 14.1 · Randomized algorithms · TC2038</title>
+<meta name="description" content="Pre-reading 14.1 · Randomized algorithms">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 14 · Session 1 · Pre-reading</span>
+<h1>Randomized algorithms</h1>
+<p class="meta">≈ 12 min · before the session · slides: <a href="../../decks/4-5-delaunay-randomized.html">4.5 Randomized algorithms</a></p>
+<h2>Why it matters</h2>
+<p>Flipping coins can make algorithms simpler and faster, and protect them from adversarial inputs. Quicksort with a random pivot, randomized incremental Delaunay and Karger's min cut are classics.</p>
+<h2>The idea in five minutes</h2>
+<p>A <b>Las Vegas</b> algorithm always answers correctly; only its running time is random (randomized quicksort: O(n log n) expected). A <b>Monte Carlo</b> algorithm runs in bounded time but may answer wrongly with small probability (Karger, estimating π).</p>
+<p><b>Karger's min cut:</b> contract random edges until two super-vertices remain. One run finds a specific minimum cut with probability at least 2/(n(n − 1)). After T independent runs the failure probability is at most (1 − p)ᵀ ≤ e^(−pT): T = (n²/2)·ln(1/δ) runs give failure ≤ δ.</p>
+<p><b>Randomized incremental construction:</b> inserting points in random order makes the expected number of Delaunay changes per insertion constant: O(n log n) expected in total.</p>
+<div class="card key"><b>Example.</b> n = 6: p ≥ 2/30 = 0.067. For failure ≤ 1%, T ≥ ln(100)/0.067 ≈ 69 runs (exactly 67 with (1 − p)ᵀ).</div>
+<h2>Self-check</h2>
+<details><summary>1. Is randomized quicksort Las Vegas or Monte Carlo?</summary>Las Vegas: always sorted, random time.</details>
+<details><summary>2. Why does random order help incremental algorithms?</summary>Expected work per step is averaged over all orders (backwards analysis), so no adversary can force the worst case.</details>
+<details><summary>3. Can you turn a Monte Carlo algorithm into Las Vegas?</summary>Only if you can verify an answer cheaply; then repeat until verified.</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Kleinberg &amp; Tardos, <i>Algorithm Design</i> (2005), ch. 13 (§13.2 global minimum cut).</li>
+<li>Cormen, Leiserson, Rivest &amp; Stein, <i>Introduction to Algorithms</i>, 4th ed. (2022), ch. 5 and §7.3 (randomized quicksort).</li>
+<li>de Berg, Cheong, van Kreveld &amp; Overmars, <i>Computational Geometry: Algorithms and Applications</i>, 3rd ed. (2008), ch. 9 (randomized incremental Delaunay).</li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p24-randomized.pdf">P24 · Randomized algorithms (PDF)</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 8.1 · The 0/1 knapsack and the traveling salesman · TC2038</title>
+<meta name="description" content="Pre-reading 8.1 · The 0/1 knapsack and the traveling salesman">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 8 · Session 1 · Pre-reading</span>
+<h1>The 0/1 knapsack and the traveling salesman</h1>
+<p class="meta">≈ 15 min · before the session · slides: <a href="../../decks/3-3-knapsack-tsp.html">3.3 Knapsack and TSP</a></p>
+<h2>Why it matters</h2>
+<p>Both problems are NP-hard, yet we solve real instances every day: the knapsack with a DP that is fast when the capacity is small, and the TSP with heuristics for large instances or the Held–Karp DP for small ones.</p>
+<h2>The idea in five minutes</h2>
+<p><b>0/1 knapsack:</b> K[i][c] = best value using the first i items with capacity c: K[i][c] = max(K[i−1][c], K[i−1][c − wᵢ] + vᵢ). Θ(nW) time: <b>pseudo-polynomial</b>, because W is a number, not the size of the input (W = 10⁹ is only 30 bits).</p>
+<p><b>TSP heuristics:</b> nearest neighbor (fast, no guarantee), repetitive nearest neighbor (from every start), cheapest link (Kruskal-like). The MST weight is a lower bound for the optimal tour.</p>
+<p><b>Held–Karp:</b> C(S, j) = shortest path that starts at 0, visits exactly the set S and ends at j: C(S, j) = min over i ∈ S − {j} of C(S − {j}, i) + d(i, j). Θ(n² 2ⁿ) instead of (n − 1)!: n = 16 is about 1.7·10⁷ steps.</p>
+<div class="card key"><b>Example.</b> W = 7, items (w, v) = (1, 2), (4, 10), (3, 14), (1, 5). The best is items 2 and 3 for 24; greedy by value/weight takes item 4, then item 3, cannot fit item 2, and adds item 1: only 21.</div>
+<h2>Self-check</h2>
+<details><summary>1. Why is Θ(nW) not polynomial?</summary>The input stores W in log W bits; nW is exponential in that size.</details>
+<details><summary>2. Why is the MST a lower bound for the optimal tour?</summary>Removing one edge of the tour leaves a spanning tree, which weighs at least the MST.</details>
+<details><summary>3. How many values C(S, j) for n = 5?</summary>(n − 1)·2^(n−2) = 4·8 = 32.</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Cormen, Leiserson, Rivest &amp; Stein, <i>Introduction to Algorithms</i>, 4th ed. (2022), ch. 34–35 (NP-completeness, approximation for TSP).</li>
+<li>Levitin, <i>Introduction to the Design and Analysis of Algorithms</i>, 3rd ed. (2012), §8.2 (knapsack DP) and §12.3 (approximation for TSP and knapsack).</li>
+<li>Held, M. &amp; Karp, R. (1962). A dynamic programming approach to sequencing problems. <i>J. SIAM</i> 10(1).</li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p14-knapsack-tsp.pdf">P14 · Knapsack and TSP (PDF)</a></p>
+</div>
+</body>
+</html>

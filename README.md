@@ -253,3 +253,12 @@ Requieren cargar también `assets/js/widgets-graphs.js` (ya incluido en las sesi
 > Dentro de fórmulas `$$…$$`, si hay dos o más subíndices `_`, escríbelos como `\_` para que Markdown no los convierta en cursivas.
 
 > Evita escribir el signo `$` en el texto de las diapositivas: KaTeX lo interpreta como inicio de una fórmula.
+
+## Práctica semanal (`practice/`)
+
+- `practice/index.html`: portada con la rúbrica 40/20/40, la política de IA, las semanas, las prácticas por tema y los retos.
+- `practice/week-XX.html`: una página por semana del syllabus (1–17, sin las Semanas Tec 6 y 12).
+- `practice/readings/`: 27 pre-lecturas, una por sesión.
+- `practice/topic-exams/`: prácticas P01–P28 y simulacros S1–S2 en PDF, **sin claves**. Las claves están en el repo privado del profesor.
+- `practice/challenges-unit-N.html`: retos opcionales de CSES con pistas.
+- Estilos: `assets/css/practice.css`, que usa los colores de `course.css` (modo claro y oscuro).

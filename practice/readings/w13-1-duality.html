@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 13.1 · Hyperplanes and duality · TC2038</title>
+<meta name="description" content="Pre-reading 13.1 · Hyperplanes and duality">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 13 · Session 1 · Pre-reading</span>
+<h1>Hyperplanes and duality</h1>
+<p class="meta">≈ 12 min · before the session · slides: <a href="../../decks/4-3-convex-hulls.html">4.3 Convex hulls, polytopes and duality</a></p>
+<h2>Why it matters</h2>
+<p>A point and a line both have two parameters. Duality turns points into lines and lines into points while keeping "above/below": a problem about lines becomes one about points, and sometimes it becomes easy.</p>
+<h2>The idea in five minutes</h2>
+<p>One standard duality: p = (a, b) ↦ the line p*: y = ax − b, and the line ℓ: y = mx + c ↦ the point ℓ* = (m, −c). It preserves incidence (p on ℓ ⇔ ℓ* on p*) and order (p above ℓ ⇔ ℓ* above p*).</p>
+<p>Consequences: points on a common line become lines through a common point; the lower hull of points corresponds to the upper envelope of the dual lines; three collinear points become three concurrent lines. In d dimensions, points and <b>hyperplanes</b> are dual in the same way, and a convex polytope is an intersection of half-spaces.</p>
+<div class="card key"><b>Example.</b> (1, 2), (2, 3), (3, 4) lie on y = x + 1. Their duals y = x − 2, y = 2x − 3, y = 3x − 4 all pass through (1, −1) = (y = x + 1)*.</div>
+<h2>Self-check</h2>
+<details><summary>1. Dual of the point (2, 6)?</summary>y = 2x − 6.</details>
+<details><summary>2. Dual of the line y = 2x + 1?</summary>The point (2, −1).</details>
+<details><summary>3. p = (2, 6) and ℓ: y = 2x + 1: p is above ℓ (6 &gt; 5). Check the dual relation.</summary>ℓ* = (2, −1); p* at x = 2 is y = −2; −1 &gt; −2, so ℓ* is above p*.</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>de Berg, Cheong, van Kreveld &amp; Overmars, <i>Computational Geometry: Algorithms and Applications</i>, 3rd ed. (2008), ch. 8 (arrangements and duality) and ch. 11 (convex hulls in 3-D).</li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p23-convex-hulls-duality.pdf">P23 · Convex hulls and duality (PDF)</a></p>
+</div>
+</body>
+</html>

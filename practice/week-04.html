@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4 · TC2038</title>
+<meta name="description" content="Week 4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../practice/index.html">← Practice home</a><span><a href="../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 4</span>
+<h1>Manacher, hashing and suffix arrays</h1>
+<h2>Sessions and pre-readings</h2>
+<table><tr><th>Session</th><th>Read before class</th><th>Slides</th></tr><tr><td>1 · Manacher</td><td><a href="readings/w04-1-manacher.html">Longest palindrome in linear time</a></td><td><a href="../decks/2-3-manacher.html">2.3</a></td></tr><tr><td>2 · Hashing · suffix arrays</td><td><a href="readings/w04-2-hashing-suffix-arrays.html">String hashing and suffix arrays</a></td><td><a href="../decks/2-4-hashing.html">2.4</a> · <a href="../decks/2-5-suffix-arrays-lcs.html">2.5</a></td></tr></table>
+<h2>Graded activity</h2>
+<div class="card key"><b>A4 · Palindromes &amp; suffix arrays (light)</b><br>Due: first session of Week 5, before class · alone or in pairs · repository: <span class="tag">link posted on Canvas</span></div>
+<table><tr><th>Part</th><th>Task</th><th>Points</th></tr><tr><td>A4.1</td><td><code>palindromes.cpp</code>: Manacher (10⁶)</td><td>20</td></tr><tr><td>A4.2</td><td><code>distinct.cpp</code>: distinct substrings with SA + LCP (10⁵)</td><td>20</td></tr><tr><td>B</td><td>Personal instance: Manacher, Rabin–Karp, suffix array</td><td>20</td></tr><tr><td>C</td><td>10-minute check in class</td><td>40</td></tr></table>
+<p>The full statement, starter code, public tests and <code>gen.py</code> are in your assignment repository (<code>README.md</code>). Lighter on purpose: Exam 1 is in Week 5.</p>
+<h2>Topic practice</h2>
+<p><a href="topic-exams/p08-manacher.pdf">P08 · Manacher</a> · <a href="topic-exams/p09-hashing.pdf">P09 · Hashing</a> · <a href="topic-exams/p10-suffix-arrays.pdf">P10 · Suffix arrays</a> · <b><a href="topic-exams/s1-mock-exam-1.pdf">Mock exam 1 (Units 1–2, 100 pts)</a></b></p>
+<h2>Challenges (optional)</h2>
+<p><a href="challenges-unit-2.html#palindrome">Longest Palindrome</a> · <a href="challenges-unit-2.html#distinct">Distinct Substrings</a> · <a href="challenges-unit-2.html#repeating">Repeating Substring</a></p>
+<p class="meta"><a href="week-03.html">← Week 3</a> · <a href="week-05.html">Week 5 →</a></p>
+</div>
+</body>
+</html>

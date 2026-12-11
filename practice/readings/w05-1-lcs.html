@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 5.1 · Longest common substring and subsequence · TC2038</title>
+<meta name="description" content="Pre-reading 5.1 · Longest common substring and subsequence">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 5 · Session 1 · Pre-reading</span>
+<h1>Longest common substring and subsequence</h1>
+<p class="meta">≈ 10 min · before the session · slides: <a href="../../decks/2-5-suffix-arrays-lcs.html">2.5 Suffix arrays and LCS</a></p>
+<h2>Why it matters</h2>
+<p>Plagiarism detectors, diff tools and DNA comparison all ask how much two strings share. Two different questions hide behind "LCS": the longest common <em>substring</em> (contiguous) and the longest common <em>subsequence</em> (not necessarily contiguous).</p>
+<h2>The idea in five minutes</h2>
+<p><b>Longest common substring by DP:</b> L[i][j] = length of the longest common suffix of s[0..i) and t[0..j): L[i][j] = L[i−1][j−1] + 1 if s[i−1] = t[j−1], else 0. The answer is the maximum entry: O(nm) time.</p>
+<p><b>Longest common substring with a suffix array:</b> build the SA of <code>s#t</code>; the answer is the largest LCP between neighbouring suffixes that come from different strings: O((n + m) log(n + m)).</p>
+<p><b>Longest common subsequence:</b> C[i][j] = C[i−1][j−1] + 1 if the characters match, else max(C[i−1][j], C[i][j−1]). The same table shape, a different recurrence.</p>
+<div class="card key"><b>Example.</b> s = <code>abcde</code>, t = <code>abfde</code>: common substring <code>ab</code> or <code>de</code> (length 2); common subsequence <code>abde</code> (length 4).</div>
+<h2>Self-check</h2>
+<details><summary>1. Why must the two suffixes come from different strings?</summary>Two neighbours from the same string share a repeated substring of that string, not a common one.</details>
+<details><summary>2. What separator do we put between s and t, and why?</summary>A character that appears in neither (#), so no common prefix crosses from s into t.</details>
+<details><summary>3. Complexity of the DP for |s| = |t| = 10⁴?</summary>10⁸ cells: OK in time, but use two rows of memory.</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Cormen, Leiserson, Rivest &amp; Stein, <i>Introduction to Algorithms</i>, 4th ed. (2022), §14.4 (longest common subsequence).</li>
+<li>Gusfield, <i>Algorithms on Strings, Trees and Sequences</i> (1997), ch. 7 (applications of suffix trees: longest common substring).</li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p11-lcs.pdf">P11 · Longest common substring (PDF)</a></p>
+</div>
+</body>
+</html>

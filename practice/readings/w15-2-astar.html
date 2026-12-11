@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 15.2 · Informed search: A* and IDA* · TC2038</title>
+<meta name="description" content="Pre-reading 15.2 · Informed search: A* and IDA*">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 15 · Session 2 · Pre-reading</span>
+<h1>Informed search: A* and IDA*</h1>
+<p class="meta">≈ 15 min · before the session · slides: <a href="../../decks/5-2-astar-idastar.html">5.2 A* and IDA*</a></p>
+<h2>Why it matters</h2>
+<p>Uniform-cost search spreads in all directions like a circle. A heuristic that estimates the remaining distance stretches the circle towards the goal: on the Romania map A* expands a handful of cities instead of most of the map.</p>
+<h2>The idea in five minutes</h2>
+<p><b>Greedy best-first</b> expands the node with the smallest h(n): fast, but not optimal (Arad → Fagaras → Bucharest costs 450 instead of 418). <b>A*</b> uses f(n) = g(n) + h(n).</p>
+<ul><li>h is <b>admissible</b> if it never overestimates: then A* (tree search) is optimal.</li>
+<li>h is <b>consistent</b> if h(n) ≤ c(n, n′) + h(n′) for every action: then f never decreases along a path and A* graph search is optimal.</li></ul>
+<p><b>IDA*</b> is iterative deepening on f: each iteration is a DFS cut at an f-limit, and the next limit is the smallest f that exceeded it. Memory O(d), at the cost of repeated work. For the 15-puzzle, the Manhattan distance is admissible and consistent.</p>
+<div class="card key"><b>Romania.</b> With straight-line distances, A* from Arad expands Arad, Sibiu, Rimnicu Vilcea, Fagaras, Pitesti and reaches Bucharest with cost 418; IDA* needs the f-limits 366, 393, 413, 415, 417, 418.</div>
+<h2>Self-check</h2>
+<details><summary>1. Is h = 0 admissible? What does A* become?</summary>Yes; uniform-cost search.</details>
+<details><summary>2. h₁ = misplaced tiles, h₂ = Manhattan distance: which dominates?</summary>h₂ ≥ h₁ always, so A* with h₂ expands no more nodes.</details>
+<details><summary>3. Why does IDA* need little memory?</summary>It is a depth-first search: only the current path is stored.</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Russell &amp; Norvig, <i>Artificial Intelligence: A Modern Approach</i>, 4th ed. (2020), §3.5–3.6 (informed search, heuristic functions).</li>
+<li>Korf, R. (1985). Depth-first iterative-deepening: an optimal admissible tree search. <i>Artificial Intelligence</i> 27(1).</li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p27-astar-idastar.pdf">P27 · A* and IDA* (PDF)</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 7.1 · Graphs, traversals, tries and path covers · TC2038</title>
+<meta name="description" content="Pre-reading 7.1 · Graphs, traversals, tries and path covers">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 7 · Session 1 · Pre-reading</span>
+<h1>Graphs, traversals, tries and path covers</h1>
+<p class="meta">≈ 15 min · before the session · slides: <a href="../../decks/3-1-graphs-tries.html">3.1 Graphs and tries</a>, <a href="../../decks/3-6-max-flow.html">3.6 Path covers</a></p>
+<h2>Why it matters</h2>
+<p>Road networks, social networks, course prerequisites and autocomplete all store relations. Choosing the right representation and traversal is the first step of every graph algorithm of the unit.</p>
+<h2>The idea in five minutes</h2>
+<p>A graph G = (V, E) is stored as an <b>adjacency matrix</b> (Θ(n²) memory, O(1) edge test) or <b>adjacency lists</b> (Θ(n + m) memory, best for sparse graphs). <b>BFS</b> explores by layers with a queue and gives shortest paths in number of edges. <b>DFS</b> goes deep with a stack (or recursion) and records discovery/finish times d/f; edges become tree, back, forward or cross edges. A directed graph is acyclic iff DFS finds no back edge, and decreasing finish time is a <b>topological order</b>.</p>
+<p>A <b>trie</b> stores a set of words letter by letter: insert and search cost O(L) for a word of length L, independent of the number of words, and all words with a prefix sit in one subtree.</p>
+<p>A <b>minimum path cover</b> of a DAG covers all vertices with as few vertex-disjoint paths as possible. Split each vertex into an out-copy and an in-copy, join u_out–v_in for each edge u → v: paths = n − maximum matching.</p>
+<div class="card key"><b>Example.</b> Words car, card, care, cat, do, dog: the trie has 9 nodes besides the root; the prefix <code>ca</code> leads to a subtree with 4 words.</div>
+<h2>Self-check</h2>
+<details><summary>1. Which traversal finds the fewest-edges path from s to t?</summary>BFS.</details>
+<details><summary>2. A DFS finds an edge u → v where v is discovered but not finished. What does that mean?</summary>A back edge: the graph has a cycle, so no topological order exists.</details>
+<details><summary>3. DAG 1 → 2 → 3 plus 1 → 4. Minimum path cover?</summary>Matching size 2 (1–2, 2–3), so 4 − 2 = 2 paths: 1 2 3 and 4.</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Cormen, Leiserson, Rivest &amp; Stein, <i>Introduction to Algorithms</i>, 4th ed. (2022), ch. 20 (elementary graph algorithms) and ch. 25 (bipartite matching).</li>
+<li>Kleinberg &amp; Tardos, <i>Algorithm Design</i> (2005), ch. 3 (graphs).</li>
+<li>Skiena, <i>The Algorithm Design Manual</i>, 3rd ed. (2020), ch. on graph traversal.</li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p12-traversals-tries.pdf">P12 · Traversals and tries (PDF)</a></p>
+</div>
+</body>
+</html>

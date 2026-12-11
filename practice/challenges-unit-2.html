@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2 challenges · TC2038</title>
+<meta name="description" content="Unit 2 challenges">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../practice/index.html">← Practice home</a><span><a href="../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Unit 2 · Optional challenges</span>
+<h1>Challenges: string handling</h1>
+<p class="meta">Not graded. Problems from the <a href="https://cses.fi/problemset/">CSES Problem Set</a> (free account, automatic judge). Open the hints one at a time, only when you are stuck for a while.</p><h3 id="stringmatching"><a href="https://cses.fi/problemset/task/1753">String Matching</a> <span class="tag">KMP / Z</span></h3><p>Count the occurrences of a pattern in a string of length 10⁶.</p><details><summary>Hint 1</summary>A3.2 with a twist: only the count.</details><details><summary>Hint 2</summary>Z-function of P#T, or KMP.</details><details><summary>Hint 3</summary>Overlapping occurrences count.</details><h3 id="borders"><a href="https://cses.fi/problemset/task/1732">Finding Borders</a> <span class="tag">prefix function</span></h3><p>Print the lengths of all borders in increasing order.</p><details><summary>Hint 1</summary>Follow the chain π[n−1], π[π[n−1]−1], …</details><details><summary>Hint 2</summary>Collect the lengths and reverse them.</details><details><summary>Hint 3</summary>Or: every i with Z[i] = n − i gives a border of length n − i.</details><h3 id="periods"><a href="https://cses.fi/problemset/task/1733">Finding Periods</a> <span class="tag">Z-function</span></h3><p>All periods of a string (the last repetition may be partial).</p><details><summary>Hint 1</summary>p is a period iff Z[p] = n − p (or p = n).</details><details><summary>Hint 2</summary>Check every p from 1 to n.</details><details><summary>Hint 3</summary>O(n) total with the Z-function.</details><h3 id="rotation"><a href="https://cses.fi/problemset/task/1110">Minimal Rotation</a> <span class="tag">strings</span></h3><p>The lexicographically smallest rotation of a string.</p><details><summary>Hint 1</summary>Consider s + s: every rotation is a substring of length n.</details><details><summary>Hint 2</summary>Booth's algorithm uses a failure function, like KMP.</details><details><summary>Hint 3</summary>Alternative: the suffix array of s + s, taking the first suffix that starts before n.</details><h3 id="palindrome"><a href="https://cses.fi/problemset/task/1111">Longest Palindrome</a> <span class="tag">Manacher</span></h3><p>The longest palindromic substring of a string of length 10⁶.</p><details><summary>Hint 1</summary>A4.1 is exactly this.</details><details><summary>Hint 2</summary>Transform with # between characters.</details><details><summary>Hint 3</summary>Return the substring, not only its length.</details><h3 id="distinct"><a href="https://cses.fi/problemset/task/2105">Distinct Substrings</a> <span class="tag">suffix array</span></h3><p>Count the distinct substrings of a string of length 10⁵.</p><details><summary>Hint 1</summary>A4.2 with n(n + 1)/2 − Σ LCP.</details><details><summary>Hint 2</summary>Prefix doubling with sort is fast enough; radix sort is faster.</details><details><summary>Hint 3</summary>Use 64-bit integers.</details><h3 id="repeating"><a href="https://cses.fi/problemset/task/2106">Repeating Substring</a> <span class="tag">suffix array</span></h3><p>The longest substring that appears at least twice (print it, or −1).</p><details><summary>Hint 1</summary>max LCP over neighbours of the suffix array.</details><details><summary>Hint 2</summary>The substring starts at SA[i] for the i with the maximum LCP.</details><details><summary>Hint 3</summary>Binary search on the length + hashing also works.</details>
+</div>
+</body>
+</html>

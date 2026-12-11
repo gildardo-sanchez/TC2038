@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 4.2 · String hashing and suffix arrays · TC2038</title>
+<meta name="description" content="Pre-reading 4.2 · String hashing and suffix arrays">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 4 · Session 2 · Pre-reading</span>
+<h1>String hashing and suffix arrays</h1>
+<p class="meta">≈ 15 min · before the session · slides: <a href="../../decks/2-4-hashing.html">2.4 Hashing</a>, <a href="../../decks/2-5-suffix-arrays-lcs.html">2.5 Suffix arrays</a></p>
+<h2>Why it matters</h2>
+<p>Comparing two substrings character by character costs their length. A hash compares them in O(1) (almost always correctly), and a suffix array sorts all suffixes so that many questions about substrings become questions about neighbours in a sorted list.</p>
+<h2>The idea in five minutes</h2>
+<p><b>Polynomial hash:</b> h(w) = (w₀B^(m−1) + … + w_(m−1)) mod M. Sliding a window one position costs O(1): remove the first character's term, multiply by B, add the new one. <b>Rabin–Karp</b> compares hashes and verifies equal ones; a hash match with different strings is a <b>spurious hit</b>. Choose M large (or two moduli): with too many strings, collisions are likely (birthday paradox).</p>
+<p>The <b>suffix array</b> SA lists the starting positions of the suffixes in sorted order. <b>Prefix doubling</b> sorts by the first 1, 2, 4, … characters using the ranks of the previous round: O(n log² n) with a comparison sort. The <b>LCP</b> array (Kasai, O(n)) stores the longest common prefix of neighbouring suffixes. Then: distinct substrings = n(n + 1)/2 − Σ LCP, and the longest repeated substring has length max LCP.</p>
+<div class="card key"><b>Example.</b> s = <code>banana</code>: SA = 5 3 1 0 4 2 (a, ana, anana, banana, na, nana), LCP = 0 1 3 0 0 2, distinct substrings = 21 − 6 = 15, longest repeated substring = <code>ana</code>.</div>
+<h2>Self-check</h2>
+<details><summary>1. Why must Rabin–Karp verify a hash match?</summary>Different strings can have the same hash (a collision): that is a spurious hit.</details>
+<details><summary>2. Suffix array of <code>abab</code>?</summary>2 0 3 1 (ab, abab, b, bab).</details>
+<details><summary>3. Why do neighbours in the suffix array suffice to compute the longest repeated substring?</summary>The longest common prefix of two suffixes is the minimum LCP between them in the array, so the maximum is reached by neighbours.</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Cormen, Leiserson, Rivest &amp; Stein, <i>Introduction to Algorithms</i>, 4th ed. (2022), §32.2 (Rabin–Karp) and §32.5 (suffix arrays).</li>
+<li><a href="https://cp-algorithms.com/string/string-hashing.html">cp-algorithms: string hashing</a></li>
+<li><a href="https://cp-algorithms.com/string/suffix-array.html">cp-algorithms: suffix array</a></li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p09-hashing.pdf">P09 · Hashing (PDF)</a> · <a href="../topic-exams/p10-suffix-arrays.pdf">P10 · Suffix arrays (PDF)</a></p>
+</div>
+</body>
+</html>

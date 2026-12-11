@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 11.2 · Geometric search: plane sweep and kd-trees · TC2038</title>
+<meta name="description" content="Pre-reading 11.2 · Geometric search: plane sweep and kd-trees">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 11 · Session 2 · Pre-reading</span>
+<h1>Geometric search: plane sweep and kd-trees</h1>
+<p class="meta">≈ 15 min · before the session · slides: <a href="../../decks/4-2-segment-intersection.html">4.2 Segment intersection and range search</a></p>
+<h2>Why it matters</h2>
+<p>Testing all pairs of n segments for intersections costs n²; a map overlay has millions of segments. Answering "which points are in this rectangle?" by scanning all points is just as wasteful. Sweeping and space partitioning fix both.</p>
+<h2>The idea in five minutes</h2>
+<p><b>Plane sweep (Bentley–Ottmann):</b> move a line across the plane. Events (segment endpoints and discovered intersections) go in a priority queue; the status structure keeps the segments crossing the line, ordered. Only <b>neighbours</b> in the status can intersect next, so each event tests O(1) pairs: O((n + k) log n) for k intersections, an <b>output-sensitive</b> bound.</p>
+<p><b>kd-tree:</b> split the points at the median x, then each half at the median y, alternating. Building takes O(n log n). A range query visits a node only if its region meets the query rectangle and counts a whole subtree when its region is inside: O(√n + k) for 2-D.</p>
+<div class="card key"><b>Example.</b> Points (2,3), (5,4), (9,6), (4,7), (8,1), (7,2): the root splits at x = 7 (the median of the sorted x), its children split by y.</div>
+<h2>Self-check</h2>
+<details><summary>1. Why do we only test neighbouring segments in the status?</summary>Two segments that intersect are adjacent in the order just before the intersection.</details>
+<details><summary>2. What does "output-sensitive" mean?</summary>The running time depends on the size of the answer k, not only on n.</details>
+<details><summary>3. Why O(√n) for a kd-tree query?</summary>A vertical line crosses O(√n) regions of the tree; only regions crossed by the rectangle border are opened.</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>de Berg, Cheong, van Kreveld &amp; Overmars, <i>Computational Geometry: Algorithms and Applications</i>, 3rd ed. (2008), ch. 2 (line segment intersection) and ch. 5 (orthogonal range searching).</li>
+<li>Cormen, Leiserson, Rivest &amp; Stein, <i>Introduction to Algorithms</i>, 4th ed. (2022), §33.2 (any segments intersect).</li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p20-sweep-kd-tree.pdf">P20 · Sweep line and kd-trees (PDF)</a></p>
+</div>
+</body>
+</html>

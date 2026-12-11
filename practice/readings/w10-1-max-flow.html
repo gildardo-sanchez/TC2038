@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 10.1 · Maximum flow and minimum cut · TC2038</title>
+<meta name="description" content="Pre-reading 10.1 · Maximum flow and minimum cut">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 10 · Session 1 · Pre-reading</span>
+<h1>Maximum flow and minimum cut</h1>
+<p class="meta">≈ 15 min · before the session · slides: <a href="../../decks/3-6-max-flow.html">3.6 Maximum flow</a></p>
+<h2>Why it matters</h2>
+<p>How much water, data or traffic can a network carry from a source to a sink? The answer equals the capacity of its narrowest cut, and the same machinery solves matchings, path covers and assignment problems.</p>
+<h2>The idea in five minutes</h2>
+<p>A <b>flow</b> respects capacities and conservation. The <b>residual network</b> has, for each edge u → v with flow f and capacity c, a forward residual c − f and a backward residual f ("undo"). An <b>augmenting path</b> from s to t in the residual network increases the flow by its bottleneck.</p>
+<p><b>Ford–Fulkerson</b> augments while a path exists. <b>Edmonds–Karp</b> chooses the shortest path (BFS): O(nm²) regardless of capacities. When no augmenting path remains, the vertices reachable from s form a <b>minimum cut</b>, and its capacity equals the maximum flow (max-flow min-cut theorem).</p>
+<div class="card key"><b>Bipartite matching</b> is a flow with unit capacities: source → left side, left → right for each allowed pair, right → sink. Its maximum flow is the maximum matching.</div>
+<h2>Self-check</h2>
+<details><summary>1. Why do we need backward residual edges?</summary>They let a later augmenting path undo flow sent along a bad choice.</details>
+<details><summary>2. After Edmonds–Karp ends, how do you find a minimum cut?</summary>S = vertices reachable from s in the residual network; the cut edges are saturated.</details>
+<details><summary>3. Why does Edmonds–Karp terminate even with irrational capacities?</summary>Shortest augmenting path lengths never decrease and each edge is critical O(n) times: O(nm) augmentations.</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Cormen, Leiserson, Rivest &amp; Stein, <i>Introduction to Algorithms</i>, 4th ed. (2022), ch. 24 (maximum flow).</li>
+<li>Kleinberg &amp; Tardos, <i>Algorithm Design</i> (2005), ch. 7 (network flow, bipartite matching §7.5).</li>
+<li><a href="https://cp-algorithms.com/graph/edmonds_karp.html">cp-algorithms: Edmonds–Karp</a></li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p18-max-flow.pdf">P18 · Max flow and path covers (PDF)</a></p>
+</div>
+</body>
+</html>

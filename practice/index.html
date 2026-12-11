@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Practice · TC2038</title>
-<meta name="description" content="Weekly practice for TC2038: pre-readings, graded activities, topic practice exams and challenges.">
+<meta name="description" content="Weekly practice for TC2038: pre-readings, graded activities, topic practice exams, mock exams and challenges.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -17,17 +17,11 @@
 <nav class="top"><a href="../practice/index.html">← Practice home</a><span><a href="../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
 <span class="kicker">TC2038 · Practice</span>
 <h1>Weekly practice</h1>
-<p class="meta">Pre-readings, one graded activity per week, topic practice exams and optional challenges.</p>
-
+<p class="meta">Pre-readings, one graded activity per week, topic practice exams, mock exams and optional challenges.</p>
 <div class="card key"><b>Every week:</b> read the pre-reading before each session (10–15 min) → attend → solve the weekly activity (3–5 h, alone or in pairs) → deliver it at the first session of the next week → 10-minute check in class on paper.</div>
-
 <h2>Weeks</h2>
-<ul class="pill-list">
-<li><a href="week-01.html"><span class="t">Week 1 · Algorithms, design techniques, divide and conquer</span><span class="d">A1 · Counterexamples &amp; divide and conquer</span></a></li>
-<li><a href="week-02.html"><span class="t">Week 2 · Dynamic programming, greedy, backtracking</span><span class="d">A2 · DP, greedy &amp; backtracking</span></a></li>
-</ul>
-<p class="meta">Weeks 3–17 are published as the semester advances.</p>
-
+<ul class="pill-list"><li><a href="week-01.html"><span class="t">Week 1 · Algorithms, design techniques and divide and conquer</span><span class="d">Activity A1 · Counterexamples &amp; divide and conquer</span></a></li><li><a href="week-02.html"><span class="t">Week 2 · Dynamic programming, greedy algorithms and backtracking</span><span class="d">Activity A2 · DP, greedy &amp; backtracking</span></a></li><li><a href="week-03.html"><span class="t">Week 3 · Branch and bound, KMP and the Z-function</span><span class="d">Activity A3 · Branch and bound, KMP &amp; Z</span></a></li><li><a href="week-04.html"><span class="t">Week 4 · Manacher, hashing and suffix arrays</span><span class="d">Activity A4 · Palindromes &amp; suffix arrays (light)</span></a></li><li><a href="week-05.html"><span class="t">Week 5 · Longest common substring · Exam 1</span><span class="d">No graded activity</span></a></li><li><a href="week-07.html"><span class="t">Week 7 · Graphs, tries and shortest paths</span><span class="d">Activity A5 · Tries &amp; shortest paths</span></a></li><li><a href="week-08.html"><span class="t">Week 8 · Knapsack, TSP and minimum spanning trees</span><span class="d">Activity A6 · Held–Karp &amp; MST</span></a></li><li><a href="week-09.html"><span class="t">Week 9 · Optimal BSTs and graph coloring</span><span class="d">Activity A7 · Optimal BSTs &amp; coloring</span></a></li><li><a href="week-10.html"><span class="t">Week 10 · Maximum flow and geometric primitives</span><span class="d">Activity A8 · Path covers &amp; closest pair (light)</span></a></li><li><a href="week-11.html"><span class="t">Week 11 · Voronoi, Delaunay and geometric search</span><span class="d">Activity A9 · kd-trees &amp; Delaunay</span></a></li><li><a href="week-13.html"><span class="t">Week 13 · Hyperplanes, duality and convex hulls</span><span class="d">Activity A10 · Convex hull lab</span></a></li><li><a href="week-14.html"><span class="t">Week 14 · Randomized algorithms and search fundamentals</span><span class="d">Activity A11 · Karger &amp; uninformed search (light)</span></a></li><li><a href="week-15.html"><span class="t">Week 15 · Backtracking with bitmasks, pruning, A* and IDA*</span><span class="d">Activity A12 · Bitmasks &amp; informed search</span></a></li><li><a href="week-16.html"><span class="t">Week 16 · Local search and metaheuristics</span><span class="d">No graded activity</span></a></li><li><a href="week-17.html"><span class="t">Week 17 · Exam 2 and course closure</span><span class="d">No graded activity</span></a></li></ul>
+<p class="meta">Weeks 6 and 12 are Tec weeks.</p>
 <h2>How the weekly activity is graded</h2>
 <table>
 <tr><th>Part</th><th>What</th><th>Points</th></tr>
@@ -37,25 +31,19 @@
 </table>
 <p><b>Consistency rule.</b> If Part C is below 60, Parts A and B are capped at Part C + 20. A perfect program you cannot explain is not worth full credit.</p>
 <p><b>Late delivery:</b> up to 48 h with −20%. Part C cannot be made up without a valid justification. Pairs deliver one repository; Part C is individual.</p>
-
 <h2>Use of AI</h2>
 <div class="grid2">
 <div class="card"><b>Allowed</b><ul><li>Explaining a concept or an example from class</li><li>Explaining a compiler error</li><li>Generating extra practice questions for yourself</li></ul></div>
 <div class="card warn"><b>Not allowed</b><ul><li>Writing or completing the code of the activity</li><li>Solving your hand-work instance</li><li>Any device during the in-class check</li></ul></div>
 </div>
 <p>Every delivery includes <code>AI.md</code> (3 lines) declaring what you used. An honest declaration never lowers your grade. The weekly activities exist so you practice: the exams are on paper, in the same style as Part C.</p>
-
+<h2>Mock exams</h2>
+<p>Full-length (90 min, 100 points), in the format of the real exams: <a href="topic-exams/s1-mock-exam-1.pdf">Mock exam 1 (Units 1–2)</a> · <a href="topic-exams/s2-mock-exam-2.pdf">Mock exam 2 (Units 3–5)</a>.</p>
 <h2>Topic practice exams</h2>
-<p>Short exams (≈ 25 min, 20–25 points) in the style of the real exams: trace by hand, justify, no code. Answer keys are published one week later.</p>
-<ul>
-<li><a href="topic-exams/p01-divide-and-conquer.pdf">P01 · Divide and conquer &amp; recurrences</a></li>
-<li><a href="topic-exams/p02-dynamic-programming.pdf">P02 · Dynamic programming</a></li>
-<li><a href="topic-exams/p03-greedy.pdf">P03 · Greedy algorithms</a></li>
-<li><a href="topic-exams/p04-backtracking.pdf">P04 · Backtracking</a></li>
-</ul>
-
+<p>Short exams (≈ 25 min, 25 points) in the style of the real exams: trace by hand, justify, no code. Answer keys are published one week later.</p>
+<ul><li><a href="topic-exams/p01-divide-and-conquer.pdf">P01 · Divide and conquer</a></li><li><a href="topic-exams/p02-dynamic-programming.pdf">P02 · Dynamic programming</a></li><li><a href="topic-exams/p03-greedy.pdf">P03 · Greedy algorithms</a></li><li><a href="topic-exams/p04-backtracking.pdf">P04 · Backtracking</a></li><li><a href="topic-exams/p05-branch-and-bound.pdf">P05 · Branch and bound</a></li><li><a href="topic-exams/p06-kmp.pdf">P06 · KMP</a></li><li><a href="topic-exams/p07-z-function.pdf">P07 · Z-function</a></li><li><a href="topic-exams/p08-manacher.pdf">P08 · Manacher</a></li><li><a href="topic-exams/p09-hashing.pdf">P09 · Hashing</a></li><li><a href="topic-exams/p10-suffix-arrays.pdf">P10 · Suffix arrays</a></li><li><a href="topic-exams/p11-lcs.pdf">P11 · Longest common substring</a></li><li><a href="topic-exams/p12-traversals-tries.pdf">P12 · Traversals and tries</a></li><li><a href="topic-exams/p13-dijkstra-floyd.pdf">P13 · Dijkstra and Floyd</a></li><li><a href="topic-exams/p14-knapsack-tsp.pdf">P14 · Knapsack and TSP</a></li><li><a href="topic-exams/p15-mst.pdf">P15 · MST</a></li><li><a href="topic-exams/p16-optimal-bst.pdf">P16 · Optimal BST</a></li><li><a href="topic-exams/p17-coloring.pdf">P17 · Coloring</a></li><li><a href="topic-exams/p18-max-flow.pdf">P18 · Max flow and path covers</a></li><li><a href="topic-exams/p19-orientation-closest-pair.pdf">P19 · Orientation and closest pair</a></li><li><a href="topic-exams/p20-sweep-kd-tree.pdf">P20 · Sweep and kd-trees</a></li><li><a href="topic-exams/p21-voronoi.pdf">P21 · Voronoi</a></li><li><a href="topic-exams/p22-delaunay.pdf">P22 · Delaunay</a></li><li><a href="topic-exams/p23-convex-hulls-duality.pdf">P23 · Convex hulls and duality</a></li><li><a href="topic-exams/p24-randomized.pdf">P24 · Randomized</a></li><li><a href="topic-exams/p25-uninformed-search.pdf">P25 · Uninformed search and bitmasks</a></li><li><a href="topic-exams/p26-pruning-mitm.pdf">P26 · Pruning and MITM</a></li><li><a href="topic-exams/p27-astar-idastar.pdf">P27 · A* and IDA*</a></li><li><a href="topic-exams/p28-local-search.pdf">P28 · Local search</a></li></ul>
 <h2>Challenges (optional, not graded)</h2>
-<p>For students who want more: <a href="challenges-unit-1.html">Unit 1 challenges</a> with step-by-step hints.</p>
+<p>For students who want more: <a href="challenges-unit-1.html">Unit 1</a> · <a href="challenges-unit-2.html">Unit 2</a> · <a href="challenges-unit-3.html">Unit 3</a> · <a href="challenges-unit-4.html">Unit 4</a> · <a href="challenges-unit-5.html">Unit 5</a>, with step-by-step hints.</p>
 </div>
 </body>
 </html>

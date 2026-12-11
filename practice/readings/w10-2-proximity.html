@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-reading 10.2 · Geometric primitives and the closest pair · TC2038</title>
+<meta name="description" content="Pre-reading 10.2 · Geometric primitives and the closest pair">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/practice.css">
+<script>try { if (localStorage.getItem("tc2038-dark") === "1") document.documentElement.classList.add("dark"); } catch (e) {}</script>
+</head>
+<body class="practice">
+<div class="wrap">
+<nav class="top"><a href="../../practice/index.html">← Practice home</a><span><a href="../../index.html">Slides</a> · <button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('tc2038-dark',d?'1':'0')}catch(e){}">Dark mode</button></span></nav>
+<span class="kicker">Week 10 · Session 2 · Pre-reading</span>
+<h1>Geometric primitives and the closest pair</h1>
+<p class="meta">≈ 15 min · before the session · slides: <a href="../../decks/4-1-geometry-intro.html">4.1 Primitives and proximity</a></p>
+<h2>Why it matters</h2>
+<p>Computational geometry starts with one question asked billions of times: does the path p → q → r turn left, turn right, or go straight? With it we decide segment intersections, build hulls and triangulations, and avoid the rounding traps of floating point.</p>
+<h2>The idea in five minutes</h2>
+<p><b>Orientation test:</b> orient(p, q, r) = (q_x − p_x)(r_y − p_y) − (q_y − p_y)(r_x − p_x): positive for a left (counter-clockwise) turn, negative for a right turn, zero if collinear. With integer coordinates it is exact.</p>
+<p><b>Segment intersection:</b> pq and rs cross properly iff r and s are on opposite sides of pq and p and q are on opposite sides of rs; a zero value means touching (check the bounding boxes).</p>
+<p><b>Closest pair by divide and conquer:</b> split the points by x, solve both halves (δ = smaller answer), then check only the strip of width 2δ around the split line, sorted by y: each point needs to be compared with at most 7 neighbours. T(n) = 2T(n/2) + O(n) = O(n log n).</p>
+<div class="card key"><b>Robustness.</b> With doubles, orient can return the wrong sign for almost collinear points, and an algorithm that relies on consistent answers can crash or loop. Prefer integer coordinates and exact predicates.</div>
+<h2>Self-check</h2>
+<details><summary>1. orient((0,0), (4,0), (2,3))?</summary>4·3 − 0·2 = 12 &gt; 0: left turn.</details>
+<details><summary>2. Segments (0,0)–(2,2) and (3,3)–(5,5)?</summary>All orientations are 0 (collinear) but the bounding boxes do not overlap: no intersection.</details>
+<details><summary>3. Why at most a constant number of comparisons per strip point?</summary>Points in each half are ≥ δ apart, so few fit in a δ × 2δ box.</details>
+<h2>Go deeper (optional)</h2>
+<ul class="refs">
+<li>Cormen, Leiserson, Rivest &amp; Stein, <i>Introduction to Algorithms</i>, 4th ed. (2022), §33.1 (segment properties) and §33.4 (closest pair).</li>
+<li>Kleinberg &amp; Tardos, <i>Algorithm Design</i> (2005), §5.4 (closest pair).</li>
+<li><a href="https://cp-algorithms.com/geometry/nearest_points.html">cp-algorithms: closest pair of points</a></li>
+</ul>
+<p class="meta">Topic practice: <a href="../topic-exams/p19-orientation-closest-pair.pdf">P19 · Orientation and closest pair (PDF)</a></p>
+</div>
+</body>
+</html>
